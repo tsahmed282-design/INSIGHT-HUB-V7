@@ -1,7 +1,7 @@
 'use strict';
 
 // New cache version forces the updated app shell to be downloaded.
-const CACHE_NAME = 'insight-hub-v7-3-qibla-tasbih';
+const CACHE_NAME = 'insight-hub-v7-3-hadith-update-1';
 const APP_SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
