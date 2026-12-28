@@ -40,7 +40,7 @@ function home(){
  modules.slice(1).filter(m=>!quickPages.has(m[0])).map(m=>'<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>').join('') +
  '</div><div class="home-footer-note">আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।</div>';
 }
-const surahs=[1,'আল-ফাতিহা','الفاتحة'],[2,'আল-বাকারা','البقرة'],[3,'আলে ইমরান','آل عمران'],[18,'আল-কাহফ','الكهف'],[36,'ইয়াসিন','يس'],[55,'আর-রহমান','الرحمن'],[56,'আল-ওয়াকিয়া','الواقعة'],[67,'আল-মুলক','الملك'],[78,'আন-নাবা','النبأ'],[85,'আল-বুরুজ','البروج'],[96,'আল-আলাক','العلق'],[97,'আল-কদর','القدر'],[112,'আল-ইখলাস','الإخلاص'],[113,'আল-ফালাক','الفلق'],[114,'আন-নাস','الناس']];
+const surahs=[[1,'আল-ফাতিহা','الفاتحة'],[2,'আল-বাকারা','البقرة'],[3,'আলে ইমরান','آل عمران'],[18,'আল-কাহফ','الكهف'],[36,'ইয়াসিন','يس'],[55,'আর-রহমান','الرحمن'],[56,'আল-ওয়াকিয়া','الواقعة'],[67,'আল-মুলক','الملك'],[78,'আন-নাবা','النبأ'],[85,'আল-বুরুজ','البروج'],[96,'আল-আলাক','العلق'],[97,'আল-কদর','القدر'],[112,'আল-ইখলাস','الإخلاص'],[113,'আল-ফালাক','الفلق'],[114,'আন-নাস','الناس']];
 const DB_NAME='InsightHubQuranV71', STORE='surahs';
 function openQuranDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window))return reject(Error('IndexedDB unsupported'));const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'number'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 async function dbGet(n){const db=await openQuranDB();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).get(n);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}
