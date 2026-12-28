@@ -263,7 +263,34 @@ function settings(){return `${head('Settings','থিম, ব্যাকআপ 
 function more(){return `${head('Explore','Insight Hub-এর সব বিভাগ।')}<div class="grid">${modules.slice(1).map(m=>`<button class="module-card" data-page="${m[0]}"><span class="mi">${m[1]}</span><span><b>${m[2]}</b><small>Open section →</small></span></button>`).join('')}</div>`;}
 function renderPage(){let html='';switch(currentPage){case'home':html=home();break;case'quran':html=quran();break;case'prayer':html=prayer();break;case'qibla':html=qibla();break;case'hadith':html=hadith();break;case'dua':html=dua();break;case'tasbih':html=tasbih();break;case'tracker':html=tracker();break;case'calendar':html=calendar();break;case'zakat':html=zakat();break;case'knowledge':html=knowledge();break;case'personal':html=notesPage('personal');break;case'studio':html=notesPage('studio');break;case'settings':html=settings();break;case'more':html=more();break;default:html=home();}$('#main').innerHTML=html;bindPage();}
 function incrementTasbih(){data.tasbih[selectedDhikr]=(Number(data.tasbih[selectedDhikr])||0)+1;save();const c=$('#count');if(c)c.textContent=data.tasbih[selectedDhikr].toLocaleString('bn-BD');}
-function bindPage(){
+function bindPage(){if(currentPage==='hadith'){
+ const open=$('[data-open-bukhari]');
+ if(open)open.onclick=()=>{
+  bukhariOpen=true;
+  bukhariSection=1;
+  bukhariPage=1;
+  renderPage();
+  loadBukhariSection();
+ };
+
+ const back=$('#bukhariBack');
+ if(back)back.onclick=()=>{
+  bukhariOpen=false;
+  renderPage();
+ };
+
+ const load=$('#bukhariLoad');
+ if(load)load.onclick=loadBukhariSection;
+
+ const section=$('#bukhariSection');
+ if(section)section.onchange=loadBukhariSection;
+
+ const search=$('#bukhariSearch');
+ if(search)search.oninput=()=>{
+  bukhariPage=1;
+  drawBukhari();
+ };
+}
  if(currentPage==='quran'){$('#loadSurah').onclick=()=>{selectedSurah=Number($('#surahSelect').value);renderSurah(selectedSurah);};$('#surahSelect').onchange=e=>selectedSurah=Number(e.target.value);$('#downloadSurah').onclick=downloadSelectedSurah;$('#showBookmarks').onclick=()=>{$('#quranResult').innerHTML=data.bookmarks.map(b=>`<div class="list-row"><span>Surah ${b.surah}, Ayah ${b.ayah}</span><button class="btn secondary" data-open="${b.surah}">Open</button></div>`).join('')||'<div class="empty">কোনো বুকমার্ক নেই।</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>renderSurah(Number(b.dataset.open)));};updateOfflineState();}
  if(currentPage==='tasbih'){$('#dhikrSelect').onchange=e=>{selectedDhikr=e.target.value;renderPage();};$('#touchTasbih').onchange=e=>touchTasbihEnabled=e.target.checked;$('#main').onclick=e=>{if(currentPage!=='tasbih'||!touchTasbihEnabled)return;const target=e.target;if(target.closest('button,input,select,textarea,label,a,[role=button],.field,.list-row,[contenteditable=true]'))return;incrementTasbih();};$('#countBtn').onclick=incrementTasbih;$('#minusBtn').onclick=()=>{data.tasbih[selectedDhikr]=Math.max(0,(Number(data.tasbih[selectedDhikr])||0)-1);save();$('#count').textContent=data.tasbih[selectedDhikr].toLocaleString('bn-BD');};$('#resetBtn').onclick=()=>{if(confirm('এই যিকিরের কাউন্টার শূন্য করবেন?')){data.tasbih[selectedDhikr]=0;save();$('#count').textContent='০';}};}
  if(currentPage==='prayer'){$('#getTimes').onclick=getPrayerTimes;$('#gpsTimes').onclick=getGpsPrayerTimes;if(data.prayerTimes?.date===today())renderPrayerTimes(data.prayerTimes.timings);document.querySelectorAll('[data-prayer]').forEach(c=>c.onchange=()=>{data.prayers[today()]??={};data.prayers[today()][c.dataset.prayer]=c.checked;data.goals[today()]??={};data.goals[today()][c.dataset.prayer]=c.checked;save();});}
