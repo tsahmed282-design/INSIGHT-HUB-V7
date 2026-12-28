@@ -128,7 +128,136 @@ function qibla(){
 function calendar(){const now=new Date(),h=hijriArabic(now);return `${head('Islamic Calendar','বাংলাদেশের স্থানীয় তারিখ অনুযায়ী হিজরি তারিখ।')}<section class="card"><div class="eyebrow">TODAY • HIJRI DATE</div><h2 style="font-size:27px" dir="rtl">${esc(h)}</h2><p class="muted">Gregorian: ${now.toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',dateStyle:'full'})}</p></section><div class="notice">হিজরি তারিখ Umm al-Qura ক্যালেন্ডার অনুযায়ী দেখানো হয়। বাংলাদেশের স্থানীয় চাঁদ দেখার ঘোষণায় এক দিনের পার্থক্য হতে পারে।</div>`;}
 function zakat(){return `${head('Zakat Calculator','প্রাথমিক হিসাবের সহায়ক। জটিল সম্পদের ক্ষেত্রে আলেমের পরামর্শ নিন।')}<section class="card"><div class="field"><label>যোগ্য সম্পদ (BDT)</label><input type="number" id="assets" min="0" value="0"></div><div class="field"><label>তাৎক্ষণিক পরিশোধযোগ্য দায় (BDT)</label><input type="number" id="debts" min="0" value="0"></div><div class="field"><label>নিসাব সীমা (BDT)</label><input type="number" id="nisab" min="0" value="0"></div><button class="btn" id="calcZakat">হিসাব করুন</button><div id="zakatResult" class="notice">হিসাবের ফল এখানে দেখা যাবে।</div></section>`;}
 function notesPage(kind){const title=kind==='studio'?'Insight Studio':'Personal Life',list=data.notes.filter(n=>n.kind===kind);return `${head(title,'ব্যক্তিগত লেখা ও কনটেন্ট সংরক্ষণ।')}<section class="card"><div class="field"><label>শিরোনাম</label><input id="noteTitle" placeholder="শিরোনাম লিখুন"></div><div class="field"><label>বিস্তারিত</label><textarea id="noteBody" placeholder="এখানে লিখুন..."></textarea></div><button class="btn" id="saveNote">সংরক্ষণ</button></section><h2 class="section-title">সংরক্ষিত লেখা</h2><div class="list">${list.map(n=>`<article class="card"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><button class="btn danger" data-delete-note="${n.id}">মুছুন</button></article>`).join('')||'<div class="empty">এখনো কিছু সংরক্ষণ করা হয়নি।</div>'}</div>`;}
-function hadith(){return `${head('Hadith Library','হাদিসের নির্ভরযোগ্য জ্ঞান ও রেফারেন্স।')}<div class="grid two">${['সহিহ বুখারি','সহিহ মুসলিম','সুনান আবু দাউদ','জামে তিরমিজি','সুনান নাসাঈ','সুনান ইবনে মাজাহ'].map(x=>`<div class="card"><b>${x}</b><p class="muted">সংগ্রহের বিভাগ</p><span class="tag">ডেটাসেট প্রয়োজন</span></div>`).join('')}</div><div class="notice">পূর্ণ হাদিসের মূল ডেটাবেস এই সংস্করণে নেই।</div>`;}
+let bukhariOpen=false,bukhariSection=1,bukhariPage=1,bukhariRows=[];
+
+const bukhariTitles=[
+'ওহির সূচনা','ঈমান','জ্ঞান','অজু','গোসল','হায়েয',
+'তায়াম্মুম','সালাত','সালাতের সময়','আযান','জুমার সালাত',
+'ভয়ের সালাত','দুই ঈদ','বিতর','বৃষ্টির জন্য দোয়া',
+'সূর্যগ্রহণ ও চন্দ্রগ্রহণ','কুরআন তিলাওয়াতে সিজদা',
+'সফরের সালাত','তাহাজ্জুদ','মক্কা ও মদিনার মসজিদের ফজিলত',
+'সালাতের মধ্যে আমল','সালাতে ভুল','জানাযা'
+];
+
+function hadith(){
+ if(bukhariOpen){
+  return `${head('সহিহ বুখারি','প্রথম অংশের হাদিস সংগ্রহ')}
+  <button class="btn secondary" id="bukhariBack">← সব কিতাবে ফিরে যাও</button>
+  <div class="card" style="margin-top:14px">
+   <b>সহিহ বুখারি</b>
+   <p class="muted">ডেটাসেটের প্রথম ২৩টি অধ্যায় • হাদিস ১–১৩৯৪</p>
+   <div class="field">
+    <label>অধ্যায় নির্বাচন</label>
+    <select id="bukhariSection">
+     ${bukhariTitles.map((x,i)=>`<option value="${i+1}" ${bukhariSection===i+1?'selected':''}>${i+1}. ${x}</option>`).join('')}
+    </select>
+   </div>
+   <div class="field">
+    <label>হাদিস খুঁজুন</label>
+    <input id="bukhariSearch" placeholder="হাদিস নম্বর বা শব্দ লিখুন">
+   </div>
+   <button class="btn" id="bukhariLoad">হাদিস লোড করুন</button>
+  </div>
+  <div id="bukhariResults" class="list" style="margin-top:14px">
+   ইন্টারনেট সংযোগ দিয়ে হাদিস লোড করুন।
+  </div>
+  <div class="notice">অনুবাদের উৎস ও প্রকাশনীর পরিচয় মূল ডেটাসেটের তথ্য অনুযায়ী দেখানো হয়েছে।</div>`;
+ }
+
+ return `${head('Hadith Library','হাদিসের নির্ভরযোগ্য জ্ঞান ও রেফারেন্স।')}
+ <div class="grid two">
+ ${['সহিহ বুখারি','সহিহ মুসলিম','সুনান আবু দাউদ','জামে তিরমিজি','সুনান নাসাঈ','সুনান ইবনে মাজাহ'].map((x,i)=>`
+  <div class="card">
+   <b>${x}</b>
+   <p class="muted">${i===0?'প্রথম ২৩টি অধ্যায়':'সংগ্রহের বিভাগ'}</p>
+   ${i===0?'<button class="btn" data-open-bukhari>হাদিস পড়ুন</button>':'<span class="tag">পরবর্তী আপডেটে যুক্ত হবে</span>'}
+  </div>`).join('')}
+ </div>
+ <div class="notice">হাদিসের সংগ্রহ ধাপে ধাপে যুক্ত করা হচ্ছে।</div>`;
+}
+
+function drawBukhari(){
+ const box=$('#bukhariResults');
+ if(!box)return;
+
+ const q=($('#bukhariSearch')?.value||'').trim().toLowerCase();
+ const rows=bukhariRows.filter(h=>
+  Number(h.hadithnumber)<=1394 &&
+  (!q || String(h.hadithnumber).includes(q) ||
+  String(h.text||'').toLowerCase().includes(q))
+ );
+
+ const size=20;
+ const total=Math.max(1,Math.ceil(rows.length/size));
+ bukhariPage=Math.min(Math.max(1,bukhariPage),total);
+ const shown=rows.slice((bukhariPage-1)*size,bukhariPage*size);
+
+ box.innerHTML=shown.map(h=>`
+  <article class="card">
+   <b>হাদিস নম্বর: ${esc(h.hadithnumber)}</b>
+   <div class="arabic-text" dir="auto"
+    style="white-space:pre-wrap;margin-top:12px">${esc(h.text||'')}</div>
+   <small class="muted">সহিহ বুখারি • অধ্যায় ${bukhariSection}</small>
+  </article>
+ `).join('') || '<div class="empty">কোনো হাদিস পাওয়া যায়নি।</div>';
+
+ box.innerHTML+=`<div class="card">
+  <p class="muted">পৃষ্ঠা ${bukhariPage}/${total} • ফলাফল ${rows.length}</p>
+  <div class="btn-row">
+   <button class="btn secondary" id="bukhariPrev" ${bukhariPage<=1?'disabled':''}>আগের পৃষ্ঠা</button>
+   <button class="btn secondary" id="bukhariNext" ${bukhariPage>=total?'disabled':''}>পরের পৃষ্ঠা</button>
+  </div>
+ </div>`;
+
+ $('#bukhariPrev')?.addEventListener('click',()=>{
+  bukhariPage--;
+  drawBukhari();
+ });
+ $('#bukhariNext')?.addEventListener('click',()=>{
+  bukhariPage++;
+  drawBukhari();
+ });
+}
+
+async function loadBukhariSection(){
+ const box=$('#bukhariResults');
+ if(!box)return;
+
+ bukhariSection=Number($('#bukhariSection')?.value)||1;
+ bukhariPage=1;
+ box.textContent='হাদিস লোড হচ্ছে...';
+
+ const base='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ben-bukhari/sections/';
+ const urls=[
+  base+bukhariSection+'.min.json',
+  base+bukhariSection+'.json',
+  'https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/ben-bukhari/sections/'+bukhariSection+'.json'
+ ];
+
+ try{
+  let result=null;
+
+  for(const url of urls){
+   try{
+    const response=await fetch(url);
+    if(!response.ok)continue;
+    const json=await response.json();
+    if(Array.isArray(json.hadiths)){
+     result=json.hadiths;
+     break;
+    }
+   }catch(e){}
+  }
+
+  if(!result)throw new Error('Data unavailable');
+
+  bukhariRows=result.filter(h=>Number(h.hadithnumber)<=1394);
+  drawBukhari();
+
+ }catch(e){
+  box.textContent='হাদিস লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+ }
+}
 function knowledge(){return `${head('Islamic Knowledge Library','বিষয়ভিত্তিক ইসলামি জ্ঞান শেখার বিভাগ।')}<div class="grid two">${[['আকিদা','বিশ্বাসের মৌলিক বিষয়'],['ফিকহ','ইবাদত ও দৈনন্দিন বিধান'],['সিরাত','রাসুল ﷺ-এর জীবন'],['সাহাবিদের জীবনী','সাহাবায়ে কেরামের জীবন'],['ইসলামের ইতিহাস','ইতিহাস ও সভ্যতা'],['ইসলামিক বই','পাঠ তালিকা ও নোট']].map(x=>`<div class="card"><b>${x[0]}</b><p class="muted">${x[1]}</p></div>`).join('')}</div>`;}
 function settings(){return `${head('Settings','থিম, ব্যাকআপ ও ব্যক্তিগত সেটিংস।')}<section class="card"><div class="field"><label>ভাষা</label><select id="language"><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="en">English</option></select></div><div class="field"><label>Theme</label><select id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="btn-row"><button class="btn" id="backupBtn">Backup JSON</button><label class="btn secondary" for="restoreFile">Restore JSON</label><input id="restoreFile" type="file" accept="application/json" hidden></div></section><div class="notice">অ্যাপের তথ্য এই ডিভাইসে থাকে। কুরআনের অফলাইন ডাউনলোড IndexedDB-তে আলাদাভাবে থাকে; JSON ব্যাকআপে অন্তর্ভুক্ত নয়।</div><button class="btn danger" id="clearData">সব স্থানীয় ডেটা মুছুন</button>`;}
 function more(){return `${head('Explore','Insight Hub-এর সব বিভাগ।')}<div class="grid">${modules.slice(1).map(m=>`<button class="module-card" data-page="${m[0]}"><span class="mi">${m[1]}</span><span><b>${m[2]}</b><small>Open section →</small></span></button>`).join('')}</div>`;}
