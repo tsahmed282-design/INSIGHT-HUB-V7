@@ -804,5 +804,249 @@ window.addEventListener('appinstalled', () => {
 });
 
 
+/* NOORANI HAFEZI MUSHAF READER */
+let mushafLoaded=false;
+let mushafLoading=false;
+let mushafPanel='read';
+let mushafFontSize=23;
 
+const mushafParaPages=[
+1,22,42,62,82,102,122,142,162,182,
+202,222,242,262,282,302,322,342,362,382,
+402,422,442,462,482,502,522,542,562,586
+];
+
+async function ensureMushaf(){
+ if(mushafLoading||mushafLoaded)return;
+ mushafLoading=true;
+ try{
+  const [a,b]=await Promise.all([
+   fetch('./assets/mushaf/mushaf-layout.json'),
+   fetch('./assets/mushaf/mushaf-words.json')
+  ]);
+  if(!a.ok||!b.ok)throw Error('Data loading failed');
+  const [layout,words]=await Promise.all([a.json(),b.json()]);
+  if(layout.length!==610)throw Error('Invalid layout');
+  mushafLayout=layout;
+  mushafWords=words;
+  mushafLoaded=true;
+  renderPage();
+ }catch(e){
+  mushafLoading=false;
+  console.error(e);
+  toast('কুরআন ডেটা লোড হয়নি। আবার চেষ্টা করুন।');
+ }
+}
+
+function mushafReader(){
+ if(!mushafLoaded){
+  setTimeout(ensureMushaf,0);
+  return `${head('নূরানী হাফেজী কুরআন','১৫ লাইনের ইন্দোপাক মুশাফ')}
+  <section class="card">হাফেজী কুরআন লোড হচ্ছে…</section>`;
+ }
+
+ const page=mushafLayout[mushafPage-1]||[];
+
+ const lines=page.map(r=>{
+  if(r[0]==='surah_name'){
+   const n=Number(r[4])||1;
+   const s=surahs[n-1]||[];
+   return `<div class="mushaf-surah">
+    <span>সূরা ${n}</span>
+    <strong>${esc(s[2]||'القرآن الكريم')}</strong>
+    <small>${esc(s[1]||'')}</small>
+   </div>`;
+  }
+
+  if(r[0]==='basmallah'){
+   return '<div class="mushaf-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>';
+  }
+
+  if(r[0]==='ayah'){
+   return `<div class="mushaf-line">${mushafWords.slice(r[2],r[3]+1).map(esc).join(' ')}</div>`;
+  }
+  return '';
+ }).join('');
+
+ return `${head('নূরানী হাফেজী কুরআন',`পৃষ্ঠা ${mushafPage} / ৬১০`)}
+ <section class="mushaf-controls">
+  <div class="mushaf-nav">
+   <button class="btn secondary" id="mushafMenu">সূচি</button>
+   <button class="btn secondary" id="mushafPrev">আগের</button>
+   <button class="btn secondary" id="mushafNext">পরের</button>
+   <button class="btn secondary" id="mushafBookmark">☆ বুকমার্ক</button>
+  </div>
+  <div class="mushaf-nav">
+   <label>পৃষ্ঠা
+    <input id="mushafPageInput" type="number" min="1" max="610" value="${mushafPage}">
+   </label>
+   <button class="btn" id="mushafGo">যান</button>
+   <button class="btn secondary" id="mushafBack">ফিরে যান</button>
+  </div>
+ </section>
+
+ <article class="mushaf-paper">
+  <div class="mushaf-page-number">القرآن الكريم • ${mushafPage}</div>
+  ${lines}
+  <div class="mushaf-page-footer">পৃষ্ঠা ${mushafPage}</div>
+ </article>
+
+ <div id="mushafExtra">
+  ${mushafPanel==='menu'?mushafMenuHtml():
+    mushafPanel==='surah'?mushafSurahHtml():
+    mushafPanel==='para'?mushafParaHtml():
+    mushafPanel==='bookmarks'?mushafBookmarkHtml():
+    mushafPanel==='settings'?mushafSettingsHtml():''}
+ </div>`;
+}
+
+function mushafMenuHtml(){
+ return `<section class="card">
+ <h3>কুরআন সূচি</h3>
+ <div class="grid two">
+  <button class="btn secondary" data-mpanel="surah">সূরা ইনডেক্স</button>
+  <button class="btn secondary" data-mpanel="para">পারা ইনডেক্স</button>
+  <button class="btn secondary" data-mpanel="bookmarks">বুকমার্কস</button>
+  <button class="btn secondary" data-mpanel="settings">সেটিংস</button>
+ </div>
+ <button class="btn" id="mushafClose">পড়া চালিয়ে যান</button>
+ </section>`;
+}
+
+function mushafSurahHtml(){
+ return `<section class="card">
+ <h3>সূরা ইনডেক্স</h3>
+ <div class="grid two">
+ ${surahs.map(s=>{
+  const i=mushafLayout.findIndex(p=>
+   p.some(r=>r[0]==='surah_name'&&Number(r[4])===s[0])
+  );
+  return `<button class="btn secondary" data-mpage="${i+1}">
+   ${s[0]}. ${esc(s[1])}
+  </button>`;
+ }).join('')}
+ </div>
+ <button class="btn secondary" id="mushafClose">বন্ধ</button>
+ </section>`;
+}
+
+function mushafParaHtml(){
+ return `<section class="card">
+ <h3>পারা ইনডেক্স</h3>
+ <p class="muted">পারা শুরুর পৃষ্ঠাগুলো আনুমানিক।</p>
+ <div class="grid two">
+ ${mushafParaPages.map((p,i)=>
+  `<button class="btn secondary" data-mpage="${p}">
+   ${i+1} নং পারা · পৃষ্ঠা ${p}
+  </button>`
+ ).join('')}
+ </div>
+ <button class="btn secondary" id="mushafClose">বন্ধ</button>
+ </section>`;
+}
+
+function mushafBookmarkHtml(){
+ return `<section class="card">
+ <h3>বুকমার্কস</h3>
+ <div class="grid two">
+ ${mushafBookmarks.map(p=>
+  `<button class="btn secondary" data-mpage="${p}">পৃষ্ঠা ${p}</button>`
+ ).join('')||'কোনো বুকমার্ক নেই'}
+ </div>
+ <button class="btn secondary" id="mushafClose">বন্ধ</button>
+ </section>`;
+}
+
+function mushafSettingsHtml(){
+ return `<section class="card">
+ <h3>সেটিংস</h3>
+ <label>আরবি লেখার আকার
+ <input id="mushafFont" type="range" min="18" max="30" value="${mushafFontSize}">
+ </label>
+ <button class="btn secondary" id="mushafClose">বন্ধ</button>
+ </section>`;
+}
+
+function setMushafPage(n){
+ const p=Number(n);
+ if(!Number.isInteger(p)||p<1||p>610){
+  toast('পৃষ্ঠা ১–৬১০ লিখুন');
+  return;
+ }
+ mushafPage=p;
+ mushafPanel='read';
+ renderPage();
+}
+
+const oldBindPage=bindPage;
+
+bindPage=function(){
+ oldBindPage();
+
+ if(currentPage!=='quran'||quranMode!=='mushaf'||!mushafLoaded)return;
+
+ const on=(id,fn)=>{
+  const e=$('#'+id);
+  if(e)e.onclick=fn;
+ };
+
+ on('mushafMenu',()=>{
+  mushafPanel='menu';
+  renderPage();
+ });
+
+ on('mushafPrev',()=>setMushafPage(mushafPage-1));
+ on('mushafNext',()=>setMushafPage(mushafPage+1));
+
+ on('mushafBack',()=>{
+  quranMode='library';
+  renderPage();
+ });
+
+ on('mushafGo',()=>{
+  setMushafPage($('#mushafPageInput').value);
+ });
+
+ on('mushafClose',()=>{
+  mushafPanel='read';
+  renderPage();
+ });
+
+ on('mushafBookmark',()=>{
+  mushafBookmarks=mushafBookmarks.includes(mushafPage)
+   ?mushafBookmarks.filter(p=>p!==mushafPage)
+   :[...mushafBookmarks,mushafPage];
+
+  localStorage.setItem(
+   'ihMushafBookmarks',
+   JSON.stringify(mushafBookmarks)
+  );
+  renderPage();
+ });
+
+ document.querySelectorAll('[data-mpanel]').forEach(b=>{
+  b.onclick=()=>{
+   mushafPanel=b.dataset.mpanel;
+   renderPage();
+  };
+ });
+
+ document.querySelectorAll('[data-mpage]').forEach(b=>{
+  b.onclick=()=>setMushafPage(b.dataset.mpage);
+ });
+
+ const f=$('#mushafFont');
+ if(f)f.oninput=()=>{
+  mushafFontSize=Number(f.value);
+  document.querySelectorAll('.mushaf-line').forEach(x=>{
+   x.style.fontSize=mushafFontSize+'px';
+  });
+ };
+};
+
+(function(){
+ const st=document.createElement('style');
+ st.textContent="@font-face{font-family:IndopakMushaf;src:url('./assets/mushaf/indopak-nastaleeq.ttf') format('truetype');font-display:swap}";
+ document.head.appendChild(st);
+})();
 })();
