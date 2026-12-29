@@ -107,14 +107,13 @@ function home(){
   </div>
 
   <div class="home-quick-grid">
-   ${quick.map((item,i)=>`
-    <button class="home-quick-card" data-page="${item[0]}">
-     <span class="mi">${item[1]}</span>
-     <b>${item[2]}</b>
-     <small>${item[3]}</small>
-    </button>
-   `).join('')}
-  </div>
+ ${quick.map(item=>`
+  <button class="home-quick-card" data-page="${item[0]}">
+   <span class="mi">${item[1]}</span>
+   <b>${item[2]}</b>
+  </button>
+ `).join('')}
+</div>
  </section>
 
  <section class="home-prayer-card home-inspiration">
