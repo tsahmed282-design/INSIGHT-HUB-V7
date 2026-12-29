@@ -1,14 +1,13 @@
-
 'use strict';
 
-// New cache version forces the updated app shell to be downloaded.
+const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-3';
+const CACHE_PREFIX = 'insight-hub-v7-3-';
 
-const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-2';
 const APP_SHELL = [
   './',
   './index.html',
   './style.css',
-  './app.js',
+  './app.js?v=mushaf6103',
   './manifest.json',
   './assets/mushaf/mushaf-layout.json',
   './assets/mushaf/mushaf-words.json',
@@ -24,102 +23,71 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('activate', event => {
-  // Preserve older caches and user data; only claim this app's clients.
-  event.waitUntil(self.clients.claim());
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter(key =>
+          key.startsWith(CACHE_PREFIX) &&
+          key !== CACHE_NAME
+        )
+        .map(key => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', event => {
   const request = event.request;
+
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request).then(response => {
+  const isAppScript = url.pathname.endsWith('/app.js');
+
+  if (request.mode === 'navigate' || isAppScript) {
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request, {
+          cache: 'no-store'
+        });
+
         if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          const cache = await caches.open(CACHE_NAME);
+          const key = request.mode === 'navigate'
+            ? './index.html'
+            : request;
+          await cache.put(key, response.clone());
         }
+
         return response;
-      }).catch(async () => {
+      } catch (error) {
         const cache = await caches.open(CACHE_NAME);
-        return (await cache.match('./index.html')) || Response.error();
-      })
-    );
+        const key = request.mode === 'navigate'
+          ? './index.html'
+          : request;
+
+        return (await cache.match(key)) || Response.error();
+      }
+    })());
+
     return;
   }
 
-  event.respondWith(
-    caches.open(CACHE_NAME).then(async cache => {
-      const cached = await cache.match(request);
-      if (cached) return cached;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
 
-      const response = await fetch(request);
-      if (response && response.ok) {
-        cache.put(request, response.clone());
-      }
-      return response;
-    })
-  );
+    if (cached) return cached;
+
+    const response = await fetch(request);
+
+    if (response && response.ok) {
+      await cache.put(request, response.clone());
+    }
+
+    return response;
+  })());
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
