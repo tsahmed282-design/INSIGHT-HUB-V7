@@ -813,3 +813,167 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 [data-theme="dark"] .mb-verse-arabic{color:#e6d5a8}
 @media(min-width:700px){.mb-module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.mb-module{min-height:125px}}
 @media(max-width:480px){.mb-dashboard{gap:14px}.mb-welcome{padding:19px 15px}.mb-welcome h2{font-size:22px}.mb-arabic{font-size:21px}.mb-module-grid{gap:9px}.mb-module{min-height:100px}.mb-module-icon{width:46px;height:46px}.mb-module-icon svg{width:24px;height:24px}.mb-module-name{font-size:10px}}
+
+
+/* =========================================
+   INSIGHT HUB — PREMIUM GRAPHICAL ICONS
+   13 UNIQUE GRADIENT ICON DESIGNS
+========================================= */
+
+.mb-module{
+  position:relative;
+  overflow:hidden;
+  min-height:118px;
+  border:1px solid rgba(255,255,255,.78);
+  background:linear-gradient(150deg,#ffffff 0%,#f4f7f5 100%);
+  box-shadow:0 8px 22px rgba(21,53,42,.09),
+             inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+
+.mb-module:before{
+  content:"";
+  position:absolute;
+  width:82px;
+  height:82px;
+  top:-38px;
+  right:-30px;
+  border-radius:50%;
+  background:rgba(255,255,255,.18);
+  pointer-events:none;
+}
+
+.mb-module-icon{
+  position:relative;
+  isolation:isolate;
+  width:58px;
+  height:58px;
+  border-radius:19px;
+  display:grid;
+  place-items:center;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.38);
+  box-shadow:0 8px 17px rgba(20,45,38,.18),
+             inset 0 1px 0 rgba(255,255,255,.36);
+}
+
+.mb-module-icon:after{
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:15px;
+  pointer-events:none;
+}
+
+.mb-module-icon svg{
+  position:relative;
+  z-index:1;
+  width:31px;
+  height:31px;
+  stroke:#fff;
+  stroke-width:1.85;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.17));
+}
+
+/* 13 DIFFERENT ICON COLORS */
+
+.mb-module:nth-child(1) .mb-module-icon{
+  background:linear-gradient(145deg,#35b77c,#08724f);
+}
+
+.mb-module:nth-child(2) .mb-module-icon{
+  background:linear-gradient(145deg,#7298f2,#354fa8);
+}
+
+.mb-module:nth-child(3) .mb-module-icon{
+  background:linear-gradient(145deg,#e8b85d,#a66a1d);
+}
+
+.mb-module:nth-child(4) .mb-module-icon{
+  background:linear-gradient(145deg,#a58be8,#5e48a4);
+}
+
+.mb-module:nth-child(5) .mb-module-icon{
+  background:linear-gradient(145deg,#f18c9a,#b83d62);
+}
+
+.mb-module:nth-child(6) .mb-module-icon{
+  background:linear-gradient(145deg,#5fc5c6,#167e89);
+}
+
+.mb-module:nth-child(7) .mb-module-icon{
+  background:linear-gradient(145deg,#e8a66b,#a75b2b);
+}
+
+.mb-module:nth-child(8) .mb-module-icon{
+  background:linear-gradient(145deg,#7f9cac,#405e76);
+}
+
+.mb-module:nth-child(9) .mb-module-icon{
+  background:linear-gradient(145deg,#42b98d,#087451);
+}
+
+.mb-module:nth-child(10) .mb-module-icon{
+  background:linear-gradient(145deg,#7f9cf0,#4358b1);
+}
+
+.mb-module:nth-child(11) .mb-module-icon{
+  background:linear-gradient(145deg,#d9a957,#9a6a24);
+}
+
+.mb-module:nth-child(12) .mb-module-icon{
+  background:linear-gradient(145deg,#b28ce8,#7048aa);
+}
+
+.mb-module:nth-child(13) .mb-module-icon{
+  background:linear-gradient(145deg,#65b8b0,#24736d);
+}
+
+.mb-module-name{
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:.05px;
+}
+
+.mb-module:active{
+  transform:translateY(1px) scale(.975);
+  box-shadow:0 3px 10px rgba(21,53,42,.1);
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] .mb-module{
+  background:linear-gradient(150deg,#20372c,#17291f);
+  border-color:#385344;
+  box-shadow:0 8px 20px rgba(0,0,0,.18),
+             inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+[data-theme="dark"] .mb-module-icon{
+  border-color:rgba(255,255,255,.25);
+}
+
+/* MOBILE */
+
+@media(max-width:480px){
+  .mb-module{
+    min-height:108px;
+    padding:11px 4px;
+  }
+
+  .mb-module-icon{
+    width:52px;
+    height:52px;
+    border-radius:17px;
+  }
+
+  .mb-module-icon:after{
+    border-radius:13px;
+  }
+
+  .mb-module-icon svg{
+    width:28px;
+    height:28px;
+  }
+}
