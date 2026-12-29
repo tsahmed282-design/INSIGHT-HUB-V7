@@ -9,7 +9,17 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 
 
 /* V7.3 Premium Dashboard */
-.home-hero{background:radial-gradient(circle at 90% 10%,#c69b4540,transparent 35%),linear-gradient(125deg,#063d32,#0b7055);color:#fff;border-radius:24px;padding:25px;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(4,50,37,.18)}
+.home-hero{
+ background:
+ linear-gradient(90deg,rgba(3,39,29,.88),rgba(3,39,29,.35)),
+ url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat;
+ color:#fff;
+ border-radius:24px;
+ padding:25px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 16px 36px rgba(4,50,37,.18);
+}
 .home-hero-top,.home-date-row,.home-prayer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .home-kicker{font:700 10px Inter,sans-serif;letter-spacing:1.5px;color:var(--gold)}
 .home-hero .home-kicker{color:#f0d18c}
@@ -44,3 +54,109 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 .home-footer-note{margin:22px 0 4px;padding:15px;border-radius:15px;background:var(--surface2);color:var(--muted);text-align:center;font-size:12px;line-height:1.7}
 @media(max-width:850px){.home-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.home-hero{padding:20px;border-radius:20px}.home-bismillah{font-size:24px}.home-hero h2{font-size:20px}.home-stats{gap:7px}.home-stat{padding:10px 8px}.home-stat strong{font-size:16px}.home-stat small{font-size:10px}.home-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-quick-card{gap:7px;padding:10px 8px}.home-quick-icon{width:33px;height:33px;flex-basis:33px}.home-quick-card b{font-size:11px}.home-quick-card small{font-size:9px}.home-module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+/* Insight Hub Premium Green & Gold Theme */
+:root{
+ --bg:#f6f5ef;
+ --surface:#fffdf7;
+ --surface2:#edf4ed;
+ --text:#15352a;
+ --muted:#6f8077;
+ --line:#e3e6dc;
+ --green:#07513e;
+ --green2:#087b55;
+ --gold:#d6aa4e;
+ --shadow:0 10px 28px rgba(14,53,39,.09);
+}
+.topbar{
+ background:linear-gradient(100deg,#064333,#0b654c);
+ border-bottom-color:#ffffff20;
+}
+.topbar .brand,.topbar .brand small{color:#fff}
+.topbar .brand-mark{
+ background:linear-gradient(145deg,#f2d58f,#c79636);
+ color:#103d2e;
+}
+.topbar .icon-btn{
+ background:#ffffff14;
+ color:#fff;
+ border-color:#ffffff35;
+}
+.home-hero{
+ background:
+ radial-gradient(circle at 90% 10%,#e5bd6840,transparent 30%),
+ linear-gradient(125deg,#063c30,#075943,#0c7053);
+ border:1px solid #ffffff18;
+ box-shadow:0 18px 40px #063d322b;
+}
+.home-bismillah{color:#f2d58f}
+.home-prayer-card{
+ background:linear-gradient(110deg,#064b39,#087252);
+ border:0;
+ border-radius:21px;
+ color:#fff;
+}
+.home-prayer-top h2,
+.home-countdown,
+#homePrayerCountdown{color:#fff}
+.home-prayer-card .home-kicker,
+.home-prayer-link{color:#f1d18a}
+.home-stat{
+ background:linear-gradient(145deg,#fffefa,#f0f5ed);
+ border-radius:18px;
+}
+.home-stat-icon{
+ background:#e3f1e5;
+ color:#08734f;
+}
+.home-module-grid .module-card{
+ background:linear-gradient(145deg,#fffefa,#f2f6ef);
+ border-radius:17px;
+ box-shadow:0 7px 18px #123d2b0a;
+ transition:transform .18s ease;
+}
+.home-module-grid .module-card:hover{
+ transform:translateY(-2px);
+}
+.home-footer-note{
+ background:#edf3e9;
+ border:1px solid #e2e9dc;
+ color:#52685d;
+}
+function home(){
+ const done=Object.values(data.prayers[today()]||{}).filter(Boolean).length;
+ const dhikr=Object.values(data.tasbih).reduce((a,b)=>a+(Number(b)||0),0);
+ const date=new Date().toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+ const groups=[
+  {en:'WORSHIP & DEEDS',title:'ইবাদত ও আমল',items:['quran','prayer','qibla','dua','tasbih','tracker']},
+  {en:'ISLAMIC KNOWLEDGE',title:'ইসলামি জ্ঞান',items:['hadith','calendar','knowledge']},
+  {en:'USEFUL TOOLS',title:'প্রয়োজনীয় টুলস',items:['zakat','personal','studio','settings']}
+ ];
+
+ const cards=ids=>modules.filter(m=>ids.includes(m[0])).map(m=>
+  '<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>'
+ ).join('');
+
+ const quick=['quran','prayer','hadith','dua'].map(id=>{
+  const m=modules.find(x=>x[0]===id);
+  return '<button class="home-quick-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><b>'+m[2]+'</b></button>';
+ }).join('');
+
+ return head('আসসালামু আলাইকুম','আপনার প্রতিদিনের ইবাদত, জ্ঞান ও আত্মউন্নয়নের সঙ্গী.') +
+
+ '<section class="home-hero"><div class="home-hero-top"><span class="home-kicker">YOUR ISLAMIC COMPANION</span><span class="home-mark">✦</span></div><div class="home-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>আজকের দিনটি হোক বরকতময়</h2><p>ছোট ছোট নেক আমল, নিয়মিত শিক্ষা এবং সুন্দর অভ্যাসে গড়ে উঠুক প্রতিটি দিন।</p><div class="home-date-row"><span>▦ '+date+'</span><span dir="rtl">'+esc(hijriArabic())+'</span></div></section>' +
+
+ '<section class="home-prayer-card"><div class="home-prayer-top"><div><span class="home-kicker">SALAH • '+esc(data.settings.city||'Sylhet')+'</span><h2 id="homePrayerTitle">পরবর্তী নামাজ</h2></div><span class="home-prayer-icon">◷</span></div><div id="homePrayerCountdown" class="home-countdown">নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।</div><button class="home-prayer-link" data-page="prayer">নামাজের সময় দেখুন <span>→</span></button></section>' +
+
+ '<section class="home-quick-section"><div class="home-section-heading"><div><span class="home-kicker">QUICK ACCESS</span><h2>দ্রুত প্রবেশ</h2></div></div><div class="home-quick-grid">'+quick+'</div></section>' +
+
+ '<div class="home-stats">'+
+ [['◷',done.toLocaleString('bn-BD')+'/৫','আজকের নামাজ'],['۞',data.bookmarks.length.toLocaleString('bn-BD'),'কুরআন বুকমার্ক'],['◎',dhikr.toLocaleString('bn-BD'),'মোট তাসবিহ']].map(x=>'<div class="home-stat"><span class="home-stat-icon">'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')+
+ '</div>' +
+
+ groups.map(g=>
+  '<section class="home-feature-section"><div class="home-section-heading"><div><span class="home-kicker">'+g.en+'</span><h2>'+g.title+'</h2></div></div><div class="home-module-grid">'+cards(g.items)+'</div></section>'
+ ).join('') +
+
+ '<div class="home-footer-note">আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।</div>';
+ }
