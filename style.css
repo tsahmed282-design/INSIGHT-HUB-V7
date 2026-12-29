@@ -929,7 +929,24 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 .mb-module:nth-child(13) .mb-module-icon{
   background:linear-gradient(145deg,#65b8b0,#24736d);
 }
-
+.mb-module:nth-child(14) .mb-module-icon{
+  background:linear-gradient(145deg,#e6a0c8,#a43d78);
+}
+.mb-module:nth-child(15) .mb-module-icon{
+  background:linear-gradient(145deg,#f0a477,#a94e2d);
+}
+.mb-module:nth-child(16) .mb-module-icon{
+  background:linear-gradient(145deg,#8f9fee,#4a55a8);
+}
+.mb-module:nth-child(17) .mb-module-icon{
+  background:linear-gradient(145deg,#68c7a5,#24775c);
+}
+.mb-module:nth-child(18) .mb-module-icon{
+  background:linear-gradient(145deg,#e6bd68,#98702c);
+}
+.mb-module:nth-child(19) .mb-module-icon{
+  background:linear-gradient(145deg,#8db9d9,#426b9a);
+}
 .mb-module-name{
   font-size:11.5px;
   font-weight:800;
