@@ -3,7 +3,7 @@
 
 // New cache version forces the updated app shell to be downloaded.
 
-const CACHE_NAME = 'insight-hub-v7-3-install-3';
+const CACHE_NAME = 'insight-hub-v7-3-install-4';
 const APP_SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
