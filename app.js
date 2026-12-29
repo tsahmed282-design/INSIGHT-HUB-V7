@@ -801,7 +801,12 @@ if (installBtn) {
 window.addEventListener('appinstalled', () => {
  deferredInstallPrompt = null;
  if (installBtn) installBtn.hidden = true;
+});
+
  /* NOORANI HAFEZI MUSHAF READER */
+ 
+
+ 
 function mushafReader(){
  return `${head('নূরানী হাফেজী কুরআন শরীফ','১৫ লাইনের ইন্দোপাক • ৬১০ পৃষ্ঠা • আরবি পাঠ')}
  <section class="card mushaf-controls">
@@ -1047,4 +1052,4 @@ if(!document.querySelector('#mushafReaderStyles')){
  `;
  document.head.appendChild(style);
 }
-});})();
+});
