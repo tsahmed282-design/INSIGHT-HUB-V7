@@ -9,7 +9,17 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
 
 
 /* V7.3 Premium Dashboard */
-.home-hero{background:radial-gradient(circle at 90% 10%,#c69b4540,transparent 35%),linear-gradient(125deg,#063d32,#0b7055);color:#fff;border-radius:24px;padding:25px;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(4,50,37,.18)}
+.home-hero{
+ background:
+ linear-gradient(90deg,rgba(3,39,29,.88),rgba(3,39,29,.35)),
+ url('https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1200&q=85') center/cover no-repeat;
+ color:#fff;
+ border-radius:24px;
+ padding:25px;
+ position:relative;
+ overflow:hidden;
+ box-shadow:0 16px 36px rgba(4,50,37,.18);
+}
 .home-hero-top,.home-date-row,.home-prayer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .home-kicker{font:700 10px Inter,sans-serif;letter-spacing:1.5px;color:var(--gold)}
 .home-hero .home-kicker{color:#f0d18c}
