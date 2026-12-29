@@ -1594,3 +1594,23 @@ textarea:focus-visible {
 [data-theme="dark"] .mb-dashboard .mb-prayer-heading small {
   color: #f0f5f1 !important;
 }
+
+/* FIX: Dashboard Prayer Card Light Mode */
+:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer,
+:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer * {
+  color: #15352a !important;
+}
+
+:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer {
+  background: #ffffff !important;
+  border: 1px solid #cbded1 !important;
+}
+
+:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer .mb-prayer-link {
+  background: #07513e !important;
+  color: #ffffff !important;
+}
+
+:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer .mb-prayer-link span {
+  color: #ffffff !important;
+}
