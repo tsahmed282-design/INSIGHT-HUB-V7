@@ -595,6 +595,18 @@ async function loadBukhariSection(){
  }
 }
 function knowledge(){return `${head('Islamic Knowledge Library','বিষয়ভিত্তিক ইসলামি জ্ঞান শেখার বিভাগ।')}<div class="grid two">${[['আকিদা','বিশ্বাসের মৌলিক বিষয়'],['ফিকহ','ইবাদত ও দৈনন্দিন বিধান'],['সিরাত','রাসুল ﷺ-এর জীবন'],['সাহাবিদের জীবনী','সাহাবায়ে কেরামের জীবন'],['ইসলামের ইতিহাস','ইতিহাস ও সভ্যতা'],['ইসলামিক বই','পাঠ তালিকা ও নোট']].map(x=>`<div class="card"><b>${x[0]}</b><p class="muted">${x[1]}</p></div>`).join('')}</div>`;}
+ function extraSection(page){
+const sections={
+kalima:['কালিমায়ে তাইয়্যিবা','কালিমায়ে শাহাদাত','কালিমায়ে তামজীদ','কালিমায়ে তাওহীদ','কালিমায়ে আস্তাগফার'],
+dhikrvirtues:['যিকরের ফজিলত','সকাল-সন্ধ্যার যিকর','তাসবিহ ও তাহলিল','ইস্তিগফারের ফজিলত','দরুদের ফজিলত'],
+masnoondua:['ঘুম থেকে ওঠার দু’আ','খাবারের দু’আ','ঘরে প্রবেশের দু’আ','মসজিদে প্রবেশের দু’আ','সফরের দু’আ'],
+makharij:['গলার অক্ষর','জিহ্বার অক্ষর','ঠোঁটের অক্ষর','নাকের উচ্চারণ'],
+khutbah:['জুমার খুতবা','ঈদের খুতবা','বিবাহের খুতবা','বিষয়ভিত্তিক খুতবা'],
+asmaul:['আল্লাহর সুন্দর নামসমূহ','নামগুলোর অর্থ ও ব্যাখ্যা']
+};
+const titles={kalima:'জরুরি কালিমাসমূহ',dhikrvirtues:'ফাযায়িলে যিকর',masnoondua:'মাছনূন দু’আ',makharij:'মাখরাজ',khutbah:'খুতবা',asmaul:'আসমাউল হুসনা'};
+return `${head(titles[page])}<div class="grid two">${(sections[page]||[]).map(x=>`<div class="card"><b>${x}</b><p class="muted">বিস্তারিত বিষয়বস্তু পরবর্তী ধাপে যুক্ত হবে।</p></div>`).join('')}</div>`;
+ }                   
 function settings(){return `${head('Settings','থিম, ব্যাকআপ ও ব্যক্তিগত সেটিংস।')}<section class="card"><div class="field"><label>ভাষা</label><select id="language"><option value="bn">বাংলা</option><option value="ar">العربية</option><option value="en">English</option></select></div><div class="field"><label>Theme</label><select id="themeSelect"><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="btn-row"><button class="btn" id="backupBtn">Backup JSON</button><label class="btn secondary" for="restoreFile">Restore JSON</label><input id="restoreFile" type="file" accept="application/json" hidden></div></section><div class="notice">অ্যাপের তথ্য এই ডিভাইসে থাকে। কুরআনের অফলাইন ডাউনলোড IndexedDB-তে আলাদাভাবে থাকে; JSON ব্যাকআপে অন্তর্ভুক্ত নয়।</div><button class="btn danger" id="clearData">সব স্থানীয় ডেটা মুছুন</button>`;}
 function more(){return `${head('Explore','Insight Hub-এর সব বিভাগ।')}<div class="grid">${modules.slice(1).map(m=>`<button class="module-card" data-page="${m[0]}"><span class="mi">${m[1]}</span><span><b>${m[2]}</b><small>Open section →</small></span></button>`).join('')}</div>`;}
 function renderPage(){let html='';switch(currentPage){case'home':html=home();break;case'quran':html=quranMode==='library'?quran():quranMode==='translated'?quranTranslated():mushafReader();break;case'prayer':html=prayer();break;case'qibla':html=qibla();break;case'hadith':html=hadith();break;case'dua':html=dua();break;case'tasbih':html=tasbih();break;case'tracker':html=tracker();break;case'calendar':html=calendar();break;case'zakat':html=zakat();break;case'knowledge':html=knowledge();break;case'personal':html=notesPage('personal');break;case'studio':html=notesPage('studio');break;case'settings':html=settings();break;case'more':html=more();break;default:html=home();}$('#main').innerHTML=html;bindPage();}
