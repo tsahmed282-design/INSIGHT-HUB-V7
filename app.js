@@ -41,7 +41,8 @@ function home(){
   month:'long',
   year:'numeric'
  });
-
+ const hijri=hijriArabic();
+ const bookmarks=(data.bookmarks||[]).length;
  const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge']
   .map(id=>modules.find(x=>x[0]===id))
   .filter(Boolean);
