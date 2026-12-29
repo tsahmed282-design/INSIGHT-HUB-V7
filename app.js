@@ -38,10 +38,18 @@ function home(){
   '<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>'
  ).join('');
 
+ const quick=['quran','prayer','hadith','dua'].map(id=>{
+  const m=modules.find(x=>x[0]===id);
+  return '<button class="home-quick-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><b>'+m[2]+'</b></button>';
+ }).join('');
+
  return head('আসসালামু আলাইকুম','আপনার প্রতিদিনের ইবাদত, জ্ঞান ও আত্মউন্নয়নের সঙ্গী.') +
+
  '<section class="home-hero"><div class="home-hero-top"><span class="home-kicker">YOUR ISLAMIC COMPANION</span><span class="home-mark">✦</span></div><div class="home-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>আজকের দিনটি হোক বরকতময়</h2><p>ছোট ছোট নেক আমল, নিয়মিত শিক্ষা এবং সুন্দর অভ্যাসে গড়ে উঠুক প্রতিটি দিন।</p><div class="home-date-row"><span>▦ '+date+'</span><span dir="rtl">'+esc(hijriArabic())+'</span></div></section>' +
 
  '<section class="home-prayer-card"><div class="home-prayer-top"><div><span class="home-kicker">SALAH • '+esc(data.settings.city||'Sylhet')+'</span><h2 id="homePrayerTitle">পরবর্তী নামাজ</h2></div><span class="home-prayer-icon">◷</span></div><div id="homePrayerCountdown" class="home-countdown">নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।</div><button class="home-prayer-link" data-page="prayer">নামাজের সময় দেখুন <span>→</span></button></section>' +
+
+ '<section class="home-quick-section"><div class="home-section-heading"><div><span class="home-kicker">QUICK ACCESS</span><h2>দ্রুত প্রবেশ</h2></div></div><div class="home-quick-grid">'+quick+'</div></section>' +
 
  '<div class="home-stats">'+
  [['◷',done.toLocaleString('bn-BD')+'/৫','আজকের নামাজ'],['۞',data.bookmarks.length.toLocaleString('bn-BD'),'কুরআন বুকমার্ক'],['◎',dhikr.toLocaleString('bn-BD'),'মোট তাসবিহ']].map(x=>'<div class="home-stat"><span class="home-stat-icon">'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')+
