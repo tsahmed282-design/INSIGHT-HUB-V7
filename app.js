@@ -470,4 +470,26 @@ $('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b){e.preventDefault();go(b.dataset.page);}});
 setTheme(data.settings.theme||'light');renderNav();go('home');if(data.prayerTimes?.date===today())prayerTimesToday=data.prayerTimes.timings;updateHomeCountdown();prayerTick=setInterval(updateHomeCountdown,1000);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.warn('SW registration failed',e)));
-})();
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+ event.preventDefault();
+ deferredInstallPrompt = event;
+ if (installBtn) installBtn.hidden = false;
+});
+
+if (installBtn) {
+ installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installBtn.hidden = true;
+ });
+}
+
+window.addEventListener('appinstalled', () => {
+ deferredInstallPrompt = null;
+ if (installBtn) installBtn.hidden = true;
+});})();
