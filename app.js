@@ -35,93 +35,98 @@ function home(){
  ).length;
 
  const date=new Date().toLocaleDateString('bn-BD',{
-  timeZone:'Asia/Dhaka',
-  weekday:'long',day:'numeric',month:'long',year:'numeric'
+  timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'
  });
  const hijri=hijriArabic();
  const bookmarks=(data.bookmarks||[]).length;
- const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge']
-  .map(id=>modules.find(x=>x[0]===id)).filter(Boolean);
+
+ const icons={
+  quran:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M9 7h7M9 11h7"/>',
+  prayer:'<path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="5"/>',
+  qibla:'<circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-5 2 2-5z"/>',
+  hadith:'<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',
+  dua:'<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/><path d="M12 8v6m-3-3h6"/>',
+  tasbih:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 5V2m0 20v-3M5 12H2m20 0h-3"/>',
+  tracker:'<path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2"/>',
+  zakat:'<circle cx="12" cy="12" r="9"/><path d="m8 16 8-8M9 8h.01M15 16h.01"/>',
+  knowledge:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5v13m5-10h7m-7 4h7"/>',
+  personal:'<circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  studio:'<path d="m15 5 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M4 20h16"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2z"/>'
+ };
+
+ const quick=modules.filter(m=>m[0]!=='home');
+ const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]||'<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/>'}</svg>`;
 
  return `
- <section class="ih-dashboard">
-  <div class="ih-welcome">
-   <div class="ih-welcome-content">
-    <span class="ih-eyebrow">INSIGHT HUB</span>
-    <div class="ih-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-    <h2>আসসালামু আলাইকুম</h2>
-    <p>আপনার প্রতিদিনের ইসলামিক সঙ্গী</p>
-    <div class="ih-date">${date}</div>
-    <div class="ih-hijri" dir="rtl">${esc(hijri)}</div>
+ <section class="mb-dashboard">
+
+  <div class="mb-welcome">
+   <div class="mb-welcome-top">
+    <span>INSIGHT HUB</span>
+    <span class="mb-date">${date}</span>
    </div>
-   <div class="ih-welcome-decoration">۞</div>
+   <div class="mb-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+   <h2>আসসালামু আলাইকুম</h2>
+   <p>আপনার প্রতিদিনের ইসলামিক সঙ্গী</p>
+   <div class="mb-hijri" dir="rtl">${esc(hijri)}</div>
+   <div class="mb-ornament">۞</div>
   </div>
 
-  <div class="ih-prayer-panel">
-   <div class="ih-panel-heading">
-    <div>
-     <span class="ih-eyebrow">নামাজের সময়</span>
-     <h2 id="homePrayerTitle">পরবর্তী নামাজ</h2>
-    </div>
-    <span class="ih-prayer-symbol">☪</span>
+  <div class="mb-prayer">
+   <div class="mb-prayer-heading">
+    <div><small>নামাজের সময়</small><h3 id="homePrayerTitle">পরবর্তী নামাজ</h3></div>
+    <span class="mb-prayer-icon">☪</span>
    </div>
-   <div id="homePrayerCountdown" class="home-countdown">
-    নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।
+   <div id="homePrayerCountdown" class="mb-countdown">
+    নামাজের সময় দেখতে Salah & Prayer বিভাগে যান।
    </div>
-   <button class="ih-action" data-page="prayer">সম্পূর্ণ নামাজের সময়সূচি <span>→</span></button>
+   <button data-page="prayer" class="mb-prayer-link">
+    সম্পূর্ণ নামাজের সময়সূচি <span>→</span>
+   </button>
   </div>
 
-  <div class="ih-section-title">
-   <div>
-    <span class="ih-eyebrow">আপনার অগ্রগতি</span>
-    <h2>আজকের আমল</h2>
-   </div>
-   <span class="ih-section-mark">✦</span>
+  <div class="mb-section-head">
+   <div><small>YOUR DAILY WORSHIP</small><h3>আজকের আমল</h3></div>
+   <span class="mb-section-symbol">✦</span>
   </div>
 
-  <div class="ih-stat-grid">
-   <div class="ih-stat-card">
-    <div class="ih-stat-top"><span>দৈনিক আমল</span><span class="ih-stat-icon">✓</span></div>
-    <strong>${done}<small> / ১০</small></strong>
-    <div class="ih-stat-caption">আজকের সম্পন্ন কাজ</div>
+  <div class="mb-stats">
+   <div class="mb-stat">
+    <span class="mb-stat-icon">✓</span>
+    <div><strong>${done}<small>/১০</small></strong><p>সম্পন্ন আমল</p></div>
    </div>
-   <div class="ih-stat-card">
-    <div class="ih-stat-top"><span>কুরআন</span><span class="ih-stat-icon">۞</span></div>
-    <strong>${bookmarks.toLocaleString('bn-BD')}</strong>
-    <div class="ih-stat-caption">সংরক্ষিত বুকমার্ক</div>
+   <div class="mb-stat">
+    <span class="mb-stat-icon mb-bookmark">▤</span>
+    <div><strong>${bookmarks.toLocaleString('bn-BD')}</strong><p>কুরআন বুকমার্ক</p></div>
    </div>
   </div>
 
-  <div class="ih-section-title ih-quick-heading">
-   <div>
-    <span class="ih-eyebrow">ISLAMIC COMPANION</span>
-    <h2>আপনার প্রয়োজনীয় বিভাগ</h2>
-   </div>
+  <div class="mb-section-head mb-modules-head">
+   <div><small>EXPLORE INSIGHT HUB</small><h3>সকল ইসলামিক বিভাগ</h3></div>
+   <span class="mb-all-count">${quick.length} বিভাগ</span>
   </div>
 
-  <div class="ih-menu-grid">
+  <div class="mb-module-grid">
    ${quick.map((item,i)=>`
-    <button class="ih-menu-card" data-page="${item[0]}">
-     <span class="ih-menu-icon">${item[1]}</span>
-     <span class="ih-menu-text">${item[2]}</span>
-     <span class="ih-menu-arrow">↗</span>
+    <button class="mb-module" data-page="${item[0]}">
+     <span class="mb-module-icon mb-color-${i%8}">${icon(item[0])}</span>
+     <span class="mb-module-name">${item[2]}</span>
     </button>
    `).join('')}
   </div>
 
-  <div class="ih-verse-card">
-   <span class="ih-eyebrow">আজকের অনুপ্রেরণা</span>
-   <div class="ih-verse-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+  <div class="mb-verse">
+   <small>আজকের অনুপ্রেরণা</small>
+   <div class="mb-verse-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
    <p>নিশ্চয়ই কষ্টের সাথে রয়েছে স্বস্তি।</p>
-   <small>সূরা আশ-শারহ · ৯৪:৬</small>
-   <button class="ih-action" data-page="dua">দোয়া ও যিকির দেখুন <span>→</span></button>
+   <span>সূরা আশ-শারহ · ৯৪:৬</span>
+   <button data-page="dua">দোয়া ও যিকির দেখুন →</button>
   </div>
 
-  <div class="ih-footer">
-   আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।
-  </div>
- </section>
- `;
+  <div class="mb-footer">শিখুন • আমল করুন • কল্যাণ ছড়িয়ে দিন</div>
+ </section>`;
 }
 const surahs=[[1,'আল-ফাতিহা','الفاتحة'],[2,'আল-বাকারা','البقرة'],[3,'আলে ইমরান','آل عمران'],[18,'আল-কাহফ','الكهف'],[36,'ইয়াসিন','يس'],[55,'আর-রহমান','الرحمن'],[56,'আল-ওয়াকিয়া','الواقعة'],[67,'আল-মুলক','الملك'],[78,'আন-নাবা','النبأ'],[85,'আল-বুরুজ','البروج'],[96,'আল-আলাক','العلق'],[97,'আল-কদর','القدر'],[112,'আল-ইখলাস','الإخلاص'],[113,'আল-ফালাক','الفلق'],[114,'আন-নাস','الناس']];
 const DB_NAME='InsightHubQuranV71', STORE='surahs';
