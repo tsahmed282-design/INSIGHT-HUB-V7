@@ -161,3 +161,37 @@ function home(){
 
  '<div class="home-footer-note">আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।</div>';
  }
+/* Dark Mode - Clean Card Fix */
+[data-theme="dark"] .home-stat,
+[data-theme="dark"] .home-module-grid .module-card,
+[data-theme="dark"] .home-quick-card {
+  background: #1b2b23;
+  color: #edf5ef;
+  border: 1px solid #30483a;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .home-module-grid .module-card b,
+[data-theme="dark"] .home-quick-card b,
+[data-theme="dark"] .home-stat strong {
+  color: #edf5ef;
+}
+
+[data-theme="dark"] .home-module-grid .module-card small,
+[data-theme="dark"] .home-quick-card small,
+[data-theme="dark"] .home-stat small {
+  color: #a4b4aa;
+}
+
+[data-theme="dark"] .home-stat-icon,
+[data-theme="dark"] .home-quick-icon,
+[data-theme="dark"] .home-module-grid .module-card .mi {
+  background: #294437;
+  color: #a7dfbf;
+}
+
+[data-theme="dark"] .home-footer-note {
+  background: #1b2b23;
+  border-color: #30483a;
+  color: #c0d0c5;
+}
