@@ -99,6 +99,39 @@ function home(){
     <path d="M8 7h7m-7 4h7m-7 4h5"/>
     <path d="M4 17a3 3 0 0 1 3-3"/>
   `,
+  kalima: `
+    <path d="M4 7h16M6 11h12M8 15h8M10 19h4"/>
+    <path d="M12 3l2 2-2 2-2-2 2-2Z"/>
+    <path d="M5 5l2 1m12-1-2 1"/>
+  `,
+  dhikrvirtues: `
+    <circle cx="12" cy="12" r="7"/>
+    <circle cx="12" cy="5" r="1.5"/>
+    <circle cx="18" cy="9" r="1.5"/>
+    <circle cx="18" cy="16" r="1.5"/>
+    <circle cx="12" cy="19" r="1.5"/>
+    <circle cx="6" cy="16" r="1.5"/>
+    <circle cx="6" cy="9" r="1.5"/>
+  `,
+  masnoondua: `
+    <path d="M12 21v-7"/>
+    <path d="M12 14c-2-4-5-6-7-6-2 0-3 2-2 4 1 3 5 5 9 5"/>
+    <path d="M12 14c2-4 5-6 7-6 2 0 3 2 2 4-1 3-5 5-9 5"/>
+  `,
+  makharij: `
+    <path d="M4 5h16v14H4z"/>
+    <path d="M8 9h2m4 0h2M8 13h2m4 0h2M10 17h4"/>
+    <path d="M12 2v3"/>
+  `,
+  khutbah: `
+    <path d="M4 20h16M6 20V9h12v11"/>
+    <path d="M9 9V6h6v3M12 6V3"/>
+    <path d="M9 13h6m-6 3h6"/>
+  `,
+  asmaul: `
+    <path d="M12 3l2.2 5.1L20 9l-4.3 3.8 1.2 5.8-4.9-3-4.9 3 1.2-5.8L4 9l5.8-.9L12 3Z"/>
+    <path d="M12 8v6m-3-3h6"/>
+  `,
   personal: `
     <circle cx="12" cy="8" r="3.5"/>
     <path d="M4 21a8 8 0 0 1 16 0"/>
