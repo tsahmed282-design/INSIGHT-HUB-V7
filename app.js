@@ -628,7 +628,35 @@ function bindPage(){if(currentPage==='hadith'){
   drawBukhari();
  };
 }
- if(currentPage==='quran'){$('#loadSurah').onclick=()=>{selectedSurah=Number($('#surahSelect').value);renderSurah(selectedSurah);};$('#surahSelect').onchange=e=>selectedSurah=Number(e.target.value);$('#downloadSurah').onclick=downloadSelectedSurah;$('#showBookmarks').onclick=()=>{$('#quranResult').innerHTML=data.bookmarks.map(b=>`<div class="list-row"><span>Surah ${b.surah}, Ayah ${b.ayah}</span><button class="btn secondary" data-open="${b.surah}">Open</button></div>`).join('')||'<div class="empty">কোনো বুকমার্ক নেই।</div>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>renderSurah(Number(b.dataset.open)));};updateOfflineState();}
+ if(currentPage==='quran'){
+ if(quranMode==='library'){
+  $('#openTranslatedQuran').onclick=()=>{
+   quranMode='translated';
+   renderPage();
+  };
+  $('#openMushafQuran').onclick=()=>{
+   quranMode='mushaf';
+   renderPage();
+  };
+ }
+ else if(quranMode==='translated'){
+  $('#loadSurah').onclick=()=>{
+   selectedSurah=Number($('#surahSelect').value);
+   renderSurah(selectedSurah);
+  };
+  $('#surahSelect').onchange=e=>selectedSurah=Number(e.target.value);
+  $('#downloadSurah').onclick=downloadSelectedSurah;
+  $('#showBookmarks').onclick=()=>{
+   $('#quranResult').innerHTML=data.bookmarks.map(b=>
+    `<div class="list-row"><span>Surah ${b.surah}, Ayah ${b.ayah}</span><button class="btn secondary" data-open="${b.surah}">Open</button></div>`
+   ).join('')||'<div class="empty">কোনো বুকমার্ক নেই।</div>';
+   document.querySelectorAll('[data-open]').forEach(b=>
+    b.onclick=()=>renderSurah(Number(b.dataset.open))
+   );
+  };
+  updateOfflineState();
+ }
+ }
  if(currentPage==='tasbih'){$('#dhikrSelect').onchange=e=>{selectedDhikr=e.target.value;renderPage();};$('#touchTasbih').onchange=e=>touchTasbihEnabled=e.target.checked;$('#main').onclick=e=>{if(currentPage!=='tasbih'||!touchTasbihEnabled)return;const target=e.target;if(target.closest('button,input,select,textarea,label,a,[role=button],.field,.list-row,[contenteditable=true]'))return;incrementTasbih();};$('#countBtn').onclick=incrementTasbih;$('#minusBtn').onclick=()=>{data.tasbih[selectedDhikr]=Math.max(0,(Number(data.tasbih[selectedDhikr])||0)-1);save();$('#count').textContent=data.tasbih[selectedDhikr].toLocaleString('bn-BD');};$('#resetBtn').onclick=()=>{if(confirm('এই যিকিরের কাউন্টার শূন্য করবেন?')){data.tasbih[selectedDhikr]=0;save();$('#count').textContent='০';}};}
  if(currentPage==='prayer'){$('#getTimes').onclick=getPrayerTimes;$('#gpsTimes').onclick=getGpsPrayerTimes;if(data.prayerTimes?.date===today())renderPrayerTimes(data.prayerTimes.timings);document.querySelectorAll('[data-prayer]').forEach(c=>c.onchange=()=>{data.prayers[today()]??={};data.prayers[today()][c.dataset.prayer]=c.checked;data.goals[today()]??={};data.goals[today()][c.dataset.prayer]=c.checked;save();});}
  if(currentPage==='tracker'){
