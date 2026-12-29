@@ -328,7 +328,7 @@ async function dbDelete(n){const db=await openQuranDB();return new Promise((res,
   </button>
  </div>`;
  }
-function quranTranslated(){return `${head('Al-Quran Pro','পবিত্র আল-কুরআনের ১১৪টি সূরা পড়ুন ও অফলাইনে ডাউনলোড করুন।')}<section class="card"><div class="field"><label>সূরা নির্বাচন</label><select id="surahSelect">${surahs.map(s=>`<option value="${s[0]}" ${s[0]===selectedSurah?'selected':''}>${s[0]}. ${s[1]} — ${s[2]}</option>`).join('')}</select></div><div class="btn-row"><button class="btn" id="loadSurah">সূরা খুলুন</button><button class="btn secondary" id="downloadSurah">অফলাইনে ডাউনলোড</button><button class="btn secondary" id="showBookmarks">বুকমার্ক (${data.bookmarks.length})</button></div><div id="offlineState" class="muted" style="margin-top:10px">ডাউনলোড অবস্থা যাচাই হচ্ছে…</div></section><div id="quranResult" class="card" style="margin-top:14px"><div class="empty">সূরা নির্বাচন করে “সূরা খুলুন” চাপুন।</div></div><div class="notice">ডাউনলোড করা সূরার আরবি পাঠ ও বাংলা অনুবাদ এই ডিভাইসে থাকবে। অন্য ডিভাইসে নিতে Backup সুবিধা ব্যবহার করুন।</div>`;}
+function quranTranslated(){return `${head('Al-Quran Pro','পবিত্র আল-কুরআনের ১১৪টি সূরা পড়ুন ও অফলাইনে ডাউনলোড করুন।')}<button class="btn secondary" id="quranLibraryBack">← কুরআন নির্বাচন</button><section class="card"><div class="field"><label>সূরা নির্বাচন</label><select id="surahSelect">${surahs.map(s=>`<option value="${s[0]}" ${s[0]===selectedSurah?'selected':''}>${s[0]}. ${s[1]} — ${s[2]}</option>`).join('')}</select></div><div class="btn-row"><button class="btn" id="loadSurah">সূরা খুলুন</button><button class="btn secondary" id="downloadSurah">অফলাইনে ডাউনলোড</button><button class="btn secondary" id="showBookmarks">বুকমার্ক (${data.bookmarks.length})</button></div><div id="offlineState" class="muted" style="margin-top:10px">ডাউনলোড অবস্থা যাচাই হচ্ছে…</div></section><div id="quranResult" class="card" style="margin-top:14px"><div class="empty">সূরা নির্বাচন করে “সূরা খুলুন” চাপুন।</div></div><div class="notice">ডাউনলোড করা সূরার আরবি পাঠ ও বাংলা অনুবাদ এই ডিভাইসে থাকবে। অন্য ডিভাইসে নিতে Backup সুবিধা ব্যবহার করুন।</div>`;}
 async function fetchSurahData(n){
  const cached=await dbGet(n).catch(()=>null);if(cached)return cached;
  const [a,b]=await Promise.all([fetch(`https://api.alquran.cloud/v1/surah/${n}`),fetch(`https://api.alquran.cloud/v1/surah/${n}/bn.bengali`)]);
@@ -640,6 +640,11 @@ function bindPage(){if(currentPage==='hadith'){
   };
  }
  else if(quranMode==='translated'){
+  const libraryBack=$('#quranLibraryBack');
+  if(libraryBack)libraryBack.onclick=()=>{
+   quranMode='library';
+   renderPage();
+  };
   $('#loadSurah').onclick=()=>{
    selectedSurah=Number($('#surahSelect').value);
    renderSurah(selectedSurah);
