@@ -803,253 +803,147 @@ window.addEventListener('appinstalled', () => {
  if (installBtn) installBtn.hidden = true;
 });
 
- /* NOORANI HAFEZI MUSHAF READER */
- 
-
- 
-function mushafReader(){
- return `${head('নূরানী হাফেজী কুরআন শরীফ','১৫ লাইনের ইন্দোপাক • ৬১০ পৃষ্ঠা • আরবি পাঠ')}
- <section class="card mushaf-controls">
-  <button class="btn secondary" id="mushafBack">← কুরআন লাইব্রেরি</button>
-  <div class="mushaf-nav">
-   <button class="btn secondary" id="mushafPrev">← আগের পৃষ্ঠা</button>
-   <label>পৃষ্ঠা <input id="mushafPageInput" type="number" min="1" max="610" value="${mushafPage}"></label>
-   <button class="btn secondary" id="mushafNext">পরের পৃষ্ঠা →</button>
-  </div>
-  <div class="mushaf-nav">
-   <button class="btn secondary" id="mushafGo">পৃষ্ঠা খুলুন</button>
-   <button class="btn secondary" id="mushafBookmark">☆ বুকমার্ক</button>
-   <button class="btn secondary" id="mushafBookmarks">বুকমার্ক তালিকা</button>
-  </div>
-  <p id="mushafStatus" class="muted">পৃষ্ঠা লোড হচ্ছে…</p>
- </section>
- <section class="mushaf-paper" id="mushafPageView">
-  <div class="empty">কুরআনের পৃষ্ঠা প্রস্তুত হচ্ছে…</div>
- </section>
- <div id="mushafBookmarkList"></div>`;
+/* Noorani Hafezi Mushaf — visual upgrade
+   Add this file's contents to the END of style.css. */
+.mushaf-controls{
+  border:1px solid #d8c89f;
+  background:linear-gradient(135deg,#fffdf7,#f6f0df);
+  color:#263b2d;
+  border-radius:16px;
+  padding:16px;
 }
-
-let mushafLoadPromise=null;
-
-function loadMushafData(){
- if(mushafLayout&&mushafWords)return Promise.resolve();
- if(mushafLoadPromise)return mushafLoadPromise;
- mushafLoadPromise=Promise.all([
-  fetch('./assets/mushaf/mushaf-layout.json').then(r=>{
-   if(!r.ok)throw Error('Layout load failed');
-   return r.json();
-  }),
-  fetch('./assets/mushaf/mushaf-words.json').then(r=>{
-   if(!r.ok)throw Error('Words load failed');
-   return r.json();
-  })
- ]).then(([layout,words])=>{
-  if(!Array.isArray(layout)||layout.length!==610||!Array.isArray(words))
-   throw Error('Invalid Mushaf data');
-  mushafLayout=layout;
-  mushafWords=words;
- }).catch(e=>{
-  mushafLoadPromise=null;
-  throw e;
- });
- return mushafLoadPromise;
-}
-
-function drawMushafPage(){
- const box=document.querySelector('#mushafPageView');
- const status=document.querySelector('#mushafStatus');
- if(!box||!mushafLayout||!mushafWords)return;
- const rows=mushafLayout[mushafPage-1];
- if(!rows)return;
- const html=rows.map(row=>{
-  const type=row[0];
-  if(type==='surah_name'){
-   const surah=surahs.find(s=>s[0]===row[4]);
-   return `<div class="mushaf-surah">
-    <span>${surah?esc(surah[1]):''}</span>
-    <strong>${surah?esc(surah[2]):''}</strong>
-   </div>`;
-  }
-  if(type==='basmallah'){
-   return `<div class="mushaf-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
-  }
-  if(type==='ayah'){
-   const words=mushafWords.slice(row[2],row[3]+1).filter(Boolean);
-   return `<div class="mushaf-line ${row[1]?'center':''}" dir="rtl">${words.map(esc).join(' ')}</div>`;
-  }
-  return '';
- }).join('');
- box.innerHTML=`
-  <div class="mushaf-page-number">الصفحة ${mushafPage}</div>
-  ${html}
-  <div class="mushaf-page-footer">${mushafPage} / 610</div>`;
- if(status)status.textContent=`পৃষ্ঠা ${mushafPage} / ৬১০`;
- const input=document.querySelector('#mushafPageInput');
- if(input)input.value=mushafPage;
- const saved=mushafBookmarks.includes(mushafPage);
- const mark=document.querySelector('#mushafBookmark');
- if(mark)mark.textContent=saved?'★ বুকমার্ক করা':'☆ বুকমার্ক';
-}
-
-function setMushafPage(n){
- mushafPage=Math.max(1,Math.min(610,Number(n)||1));
- localStorage.setItem('ihMushafLastPage',String(mushafPage));
- drawMushafPage();
-}
-
-function showMushafBookmarks(){
- const box=document.querySelector('#mushafBookmarkList');
- if(!box)return;
- box.innerHTML=mushafBookmarks.length
-  ?`<section class="card"><h3>সংরক্ষিত পৃষ্ঠা</h3><div class="mushaf-bookmark-list">${mushafBookmarks.map(n=>`<button class="btn secondary" data-mushaf-open="${n}">পৃষ্ঠা ${n}</button>`).join('')}</div></section>`
-  :'<div class="empty">এখনো কোনো বুকমার্ক নেই।</div>';
- box.querySelectorAll('[data-mushaf-open]').forEach(b=>{
-  b.onclick=()=>setMushafPage(Number(b.dataset.mushafOpen));
- });
-}
-
-const originalBindPage=bindPage;
-bindPage=function(){
- originalBindPage();
-
- if(currentPage!=='quran')return;
-
- if(quranMode==='translated'){
-  const headBox=document.querySelector('#main .page-head');
-  if(headBox&&!document.querySelector('#translatedBack')){
-   const back=document.createElement('button');
-   back.id='translatedBack';
-   back.className='btn secondary';
-   back.textContent='← কুরআন লাইব্রেরি';
-   headBox.appendChild(back);
-   back.onclick=()=>{
-    quranMode='library';
-    renderPage();
-   };
-  }
-  return;
- }
-
- if(quranMode!=='mushaf')return;
-
- const back=document.querySelector('#mushafBack');
- if(back)back.onclick=()=>{
-  quranMode='library';
-  renderPage();
- };
-
- const prev=document.querySelector('#mushafPrev');
- if(prev)prev.onclick=()=>setMushafPage(mushafPage-1);
-
- const next=document.querySelector('#mushafNext');
- if(next)next.onclick=()=>setMushafPage(mushafPage+1);
-
- const goPage=document.querySelector('#mushafGo');
- if(goPage)goPage.onclick=()=>{
-  setMushafPage(document.querySelector('#mushafPageInput').value);
- };
-
- const input=document.querySelector('#mushafPageInput');
- if(input)input.onkeydown=e=>{
-  if(e.key==='Enter')setMushafPage(input.value);
- };
-
- const mark=document.querySelector('#mushafBookmark');
- if(mark)mark.onclick=()=>{
-  if(mushafBookmarks.includes(mushafPage)){
-   mushafBookmarks=mushafBookmarks.filter(n=>n!==mushafPage);
-  }else{
-   mushafBookmarks.push(mushafPage);
-   mushafBookmarks.sort((a,b)=>a-b);
-  }
-  localStorage.setItem('ihMushafBookmarks',JSON.stringify(mushafBookmarks));
-  drawMushafPage();
-  toast('বুকমার্ক আপডেট হয়েছে');
- };
-
- const marks=document.querySelector('#mushafBookmarks');
- if(marks)marks.onclick=showMushafBookmarks;
-
- loadMushafData().then(drawMushafPage).catch(()=>{
-  const box=document.querySelector('#mushafPageView');
-  if(box)box.innerHTML='<div class="notice">কুরআনের ডেটা লোড হয়নি। ইন্টারনেট সংযোগ এবং assets/mushaf ফোল্ডার পরীক্ষা করুন।</div>';
- });
-};
-
-/* MUSHAF FONT AND PAGE DESIGN */
-if(!document.querySelector('#mushafReaderStyles')){
- const style=document.createElement('style');
- style.id='mushafReaderStyles';
- style.textContent=`
- @font-face{
-  font-family:IndopakMushaf;
-  src:url('./assets/mushaf/indopak-nastaleeq.ttf') format('truetype');
-  font-display:swap;
- }
- .mushaf-paper{
-  max-width:760px;
-  margin:16px auto;
-  padding:24px 18px;
+.mushaf-controls > .btn:first-child{
+  border-color:#c9b783;
+  color:#31543c;
   background:#fffdf5;
-  color:#172b20;
-  border:1px solid #d9c99f;
-  border-radius:12px;
-  box-shadow:0 8px 25px #00000012;
- }
- .mushaf-page-number,.mushaf-page-footer{
-  text-align:center;
-  color:#8b713d;
-  font-size:12px;
-  padding:8px;
- }
- .mushaf-surah{
-  text-align:center;
-  margin:12px 0;
-  padding:9px;
-  border:1px solid #d8c394;
-  border-radius:8px;
-  color:#765522;
- }
- .mushaf-surah span{display:block;font-size:13px}
- .mushaf-surah strong{
-  display:block;
-  font:26px IndopakMushaf,serif;
- }
- .mushaf-bismillah{
-  text-align:center;
-  font:25px/2 IndopakMushaf,serif;
-  color:#174c32;
- }
- .mushaf-line{
-  font:22px/2.15 IndopakMushaf,serif;
-  text-align:justify;
-  text-align-last:justify;
-  direction:rtl;
-  overflow-wrap:anywhere;
-  min-height:43px;
- }
- .mushaf-line.center{text-align:center;text-align-last:center}
- .mushaf-nav{
+}
+.mushaf-nav{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  margin-top:12px;
- }
- .mushaf-nav label{display:flex;align-items:center;gap:6px}
- .mushaf-nav input{
-  width:72px;padding:8px;border:1px solid var(--line);
-  border-radius:8px;background:var(--surface);color:var(--text);
- }
- .mushaf-controls{margin-bottom:12px}
- .mushaf-bookmark-list{display:flex;flex-wrap:wrap;gap:8px}
- @media(max-width:480px){
-  .mushaf-paper{padding:16px 10px}
-  .mushaf-line{font-size:19px;line-height:2.15;min-height:39px}
-  .mushaf-bismillah{font-size:22px}
- }
- `;
- document.head.appendChild(style);
+  gap:9px;
+  margin-top:13px;
 }
+.mushaf-nav .btn{
+  min-height:40px;
+  border-radius:10px;
+  font-weight:600;
+}
+.mushaf-nav label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 10px;
+  border:1px solid #d9cba8;
+  border-radius:10px;
+  background:#fffdf7;
+  color:#36523e;
+}
+.mushaf-nav input{
+  width:66px;
+  min-height:34px;
+  text-align:center;
+  font-weight:700;
+  border:1px solid #cbbd98;
+  border-radius:7px;
+  background:#fff;
+  color:#263b2d;
+}
+.mushaf-paper{
+  position:relative;
+  box-sizing:border-box;
+  width:min(100%,760px);
+  margin:18px auto;
+  padding:24px 22px 18px;
+  color:#1e3828;
+  background:
+    radial-gradient(ellipse at top,#fffef9 0%,#fffdf5 65%,#f8f0dc 100%);
+  border:5px double #b99b5e;
+  border-radius:5px;
+  box-shadow:0 12px 32px #1b241b20,inset 0 0 0 5px #fffdf5,inset 0 0 0 6px #e1d2ad;
+}
+.mushaf-page-number{
+  margin:0 auto 13px;
+  width:max-content;
+  max-width:100%;
+  padding:5px 22px;
+  color:#82652e;
+  border-top:1px solid #d8c394;
+  border-bottom:1px solid #d8c394;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.mushaf-surah{
+  margin:13px 0 9px;
+  padding:8px 10px;
+  text-align:center;
+  color:#795b2c;
+  background:linear-gradient(90deg,transparent,#f4ead0 18%,#f4ead0 82%,transparent);
+  border:1px solid #d9c394;
+  border-radius:9px;
+}
+.mushaf-surah span{
+  display:block;
+  font-size:12px;
+  color:#8a754c;
+}
+.mushaf-surah strong{
+  display:block;
+  font:27px/1.65 IndopakMushaf,serif;
+}
+.mushaf-bismillah{
+  margin:4px 0 8px;
+  text-align:center;
+  color:#28583b;
+  font:27px/1.9 IndopakMushaf,serif;
+}
+.mushaf-line{
+  min-height:42px;
+  padding:0 2px;
+  color:#172f22;
+  font:23px/2.05 IndopakMushaf,serif;
+  text-align:justify;
+  text-align-last:justify;
+  direction:rtl;
+  overflow-wrap:anywhere;
+}
+.mushaf-line.center{
+  text-align:center;
+  text-align-last:center;
+}
+.mushaf-page-footer{
+  margin-top:12px;
+  padding-top:9px;
+  color:#8b713d;
+  border-top:1px solid #d8c394;
+  font-size:12px;
+  text-align:center;
+}
+.mushaf-bookmark-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+#mushafBookmarkList .card{
+  border:1px solid #d8c89f;
+  border-radius:14px;
+}
+@media(max-width:520px){
+  .mushaf-paper{
+    padding:17px 11px 13px;
+    border-width:4px;
+    margin:12px auto;
+  }
+  .mushaf-line{
+    min-height:36px;
+    font-size:19px;
+    line-height:2.12;
+  }
+  .mushaf-bismillah{font-size:22px}
+  .mushaf-surah strong{font-size:24px}
+  .mushaf-nav .btn{font-size:13px;padding:9px 11px}
+}
+
+
 })();
