@@ -36,101 +36,91 @@ function home(){
 
  const date=new Date().toLocaleDateString('bn-BD',{
   timeZone:'Asia/Dhaka',
-  weekday:'long',
-  day:'numeric',
-  month:'long',
-  year:'numeric'
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
  });
  const hijri=hijriArabic();
  const bookmarks=(data.bookmarks||[]).length;
  const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge']
-  .map(id=>modules.find(x=>x[0]===id))
-  .filter(Boolean);
+  .map(id=>modules.find(x=>x[0]===id)).filter(Boolean);
 
  return `
- <section class="home-hero">
-  <div class="home-hero-top">
-   <span class="home-kicker">INSIGHT HUB • PREMIUM</span>
-   <span class="home-mark">✦</span>
-  </div>
-  <div class="home-bismillah">
-   بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-  </div>
-  <h2>আসসালামু আলাইকুম 👋</h2>
-  <p>আল্লাহর পথে এগিয়ে চলুন, শিখুন এবং আমল করুন।</p>
-  <div class="home-date-row">
-   <span>▦ ${date}</span>
-   <span dir="rtl">${esc(hijri)}</span>
-  </div>
- </section>
-
- <section class="home-prayer-card">
-  <div class="home-prayer-top">
-   <div>
-    <span class="home-kicker">NEXT PRAYER</span>
-    <h2 id="homePrayerTitle">পরবর্তী নামাজ</h2>
+ <section class="ih-dashboard">
+  <div class="ih-welcome">
+   <div class="ih-welcome-content">
+    <span class="ih-eyebrow">INSIGHT HUB</span>
+    <div class="ih-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h2>আসসালামু আলাইকুম</h2>
+    <p>আপনার প্রতিদিনের ইসলামিক সঙ্গী</p>
+    <div class="ih-date">${date}</div>
+    <div class="ih-hijri" dir="rtl">${esc(hijri)}</div>
    </div>
-   <span class="home-prayer-icon">◷</span>
+   <div class="ih-welcome-decoration">۞</div>
   </div>
-  <div id="homePrayerCountdown" class="home-countdown">
-   নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।
-  </div>
-  <button class="home-prayer-link" data-page="prayer">
-   নামাজের সময় দেখুন →
-  </button>
- </section>
 
- <section class="home-stats">
-  <div class="home-stat">
-   <span class="home-stat-icon">✓</span>
-   <div>
-    <strong>${done} / ১০</strong>
-    <small>আজকের আমল</small>
+  <div class="ih-prayer-panel">
+   <div class="ih-panel-heading">
+    <div>
+     <span class="ih-eyebrow">নামাজের সময়</span>
+     <h2 id="homePrayerTitle">পরবর্তী নামাজ</h2>
+    </div>
+    <span class="ih-prayer-symbol">☪</span>
    </div>
-   <span>→</span>
+   <div id="homePrayerCountdown" class="home-countdown">
+    নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।
+   </div>
+   <button class="ih-action" data-page="prayer">সম্পূর্ণ নামাজের সময়সূচি <span>→</span></button>
   </div>
-  <div class="home-stat">
-   <span class="home-stat-icon">۞</span>
+
+  <div class="ih-section-title">
    <div>
+    <span class="ih-eyebrow">আপনার অগ্রগতি</span>
+    <h2>আজকের আমল</h2>
+   </div>
+   <span class="ih-section-mark">✦</span>
+  </div>
+
+  <div class="ih-stat-grid">
+   <div class="ih-stat-card">
+    <div class="ih-stat-top"><span>দৈনিক আমল</span><span class="ih-stat-icon">✓</span></div>
+    <strong>${done}<small> / ১০</small></strong>
+    <div class="ih-stat-caption">আজকের সম্পন্ন কাজ</div>
+   </div>
+   <div class="ih-stat-card">
+    <div class="ih-stat-top"><span>কুরআন</span><span class="ih-stat-icon">۞</span></div>
     <strong>${bookmarks.toLocaleString('bn-BD')}</strong>
-    <small>কুরআন বুকমার্ক</small>
+    <div class="ih-stat-caption">সংরক্ষিত বুকমার্ক</div>
    </div>
-   <span>→</span>
   </div>
- </section>
 
- <section class="home-quick-section">
-  <div class="home-section-heading">
+  <div class="ih-section-title ih-quick-heading">
    <div>
-    <span class="home-kicker">YOUR DAILY COMPANION</span>
-    <h2>✦ দ্রুত অ্যাক্সেস ✦</h2>
+    <span class="ih-eyebrow">ISLAMIC COMPANION</span>
+    <h2>আপনার প্রয়োজনীয় বিভাগ</h2>
    </div>
   </div>
 
-  <div class="home-quick-grid">
- ${quick.map(item=>`
-  <button class="home-quick-card" data-page="${item[0]}">
-   <span class="mi">${item[1]}</span>
-   <b>${item[2]}</b>
-  </button>
- `).join('')}
-</div>
- </section>
-
- <section class="home-prayer-card home-inspiration">
-  <div class="home-bismillah">
-   إِنَّ مَعَ الْعُسْرِ يُسْرًا
+  <div class="ih-menu-grid">
+   ${quick.map((item,i)=>`
+    <button class="ih-menu-card" data-page="${item[0]}">
+     <span class="ih-menu-icon">${item[1]}</span>
+     <span class="ih-menu-text">${item[2]}</span>
+     <span class="ih-menu-arrow">↗</span>
+    </button>
+   `).join('')}
   </div>
-  <p>নিশ্চয়ই কষ্টের সাথে রয়েছে স্বস্তি।</p>
-  <small>সূরা আশ-শারহ, ৯৪:৬</small>
-  <button class="home-prayer-link" data-page="dua">
-   শুকরিয়া ✦
-  </button>
- </section>
 
- <div class="home-footer-note">
-  আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।
- </div>
+  <div class="ih-verse-card">
+   <span class="ih-eyebrow">আজকের অনুপ্রেরণা</span>
+   <div class="ih-verse-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+   <p>নিশ্চয়ই কষ্টের সাথে রয়েছে স্বস্তি।</p>
+   <small>সূরা আশ-শারহ · ৯৪:৬</small>
+   <button class="ih-action" data-page="dua">দোয়া ও যিকির দেখুন <span>→</span></button>
+  </div>
+
+  <div class="ih-footer">
+   আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।
+  </div>
+ </section>
  `;
 }
 const surahs=[[1,'আল-ফাতিহা','الفاتحة'],[2,'আল-বাকারা','البقرة'],[3,'আলে ইমরান','آل عمران'],[18,'আল-কাহফ','الكهف'],[36,'ইয়াসিন','يس'],[55,'আর-রহমান','الرحمن'],[56,'আল-ওয়াকিয়া','الواقعة'],[67,'আল-মুলক','الملك'],[78,'আন-নাবা','النبأ'],[85,'আল-বুরুজ','البروج'],[96,'আল-আলাক','العلق'],[97,'আল-কদর','القدر'],[112,'আল-ইখলাস','الإخلاص'],[113,'আল-ফালাক','الفلق'],[114,'আন-নাস','الناس']];
