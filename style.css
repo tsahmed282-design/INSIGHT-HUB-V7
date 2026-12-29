@@ -82,7 +82,7 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
  border-color:#ffffff35;
 }
 .home-hero{
- background:
+
  background:
  linear-gradient(90deg,rgba(3,39,29,.70),rgba(3,39,29,.38)),
  url('https://upload.wikimedia.org/wikipedia/commons/c/cd/Madeena_masjid_nabavi_12122008230.jpg') center 42%/cover no-repeat;
