@@ -7,6 +7,11 @@ const today = () => bnDate(new Date());
 const clone = x => JSON.parse(JSON.stringify(x));
 const defaults={prayers:{},tasbih:{},bookmarks:[],quranProgress:{},notes:[],settings:{city:'Sylhet',country:'Bangladesh',method:1,language:'bn',theme:'light'},goals:{},content:[]};
 let data=loadData(), currentPage='home', selectedSurah=1, selectedDhikr='দরুদ শরিফ', qiblaBearing=null, compassHandler=null, prayerTimesToday=null, prayerTick=null, touchTasbihEnabled=true;
+ let quranMode='library';
+let mushafPage=1;
+let mushafLayout=null;
+let mushafWords=null;
+let mushafBookmarks=JSON.parse(localStorage.getItem('ihMushafBookmarks')||'[]');
 function loadData(){
  try{
   let raw=localStorage.getItem(KEY);
