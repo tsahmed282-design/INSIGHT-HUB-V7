@@ -146,15 +146,17 @@ function home(){
    <span class="mb-section-symbol">✦</span>
   </div>
 
-  <div class="mb-stats">
-   <div class="mb-stat">
-    <span class="mb-stat-icon">✓</span>
-    <div><strong>${done}<small>/১০</small></strong><p>সম্পন্ন আমল</p></div>
-   </div>
-   <div class="mb-stat">
-    <span class="mb-stat-icon mb-bookmark">▤</span>
-    <div><strong>${bookmarks.toLocaleString('bn-BD')}</strong><p>কুরআন বুকমার্ক</p></div>
-   </div>
+  <div class="mb-stats mb-stat-module-grid">
+   <button class="mb-module mb-stat-action" data-page="tracker" aria-label="আমল ট্র্যাকার খুলুন">
+    <span class="mb-module-icon mb-color-0">${icon('tracker')}</span>
+    <span class="mb-module-name">সম্পন্ন আমল</span>
+    <strong class="mb-stat-value">${done}<small>/১০</small></strong>
+   </button>
+   <button class="mb-module mb-stat-action" data-page="quran" aria-label="কুরআন বুকমার্ক খুলুন">
+    <span class="mb-module-icon mb-color-1">${icon('quran')}</span>
+    <span class="mb-module-name">কুরআন বুকমার্ক</span>
+    <strong class="mb-stat-value">${bookmarks.toLocaleString('bn-BD')}</strong>
+   </button>
   </div>
 
   <div class="mb-section-head mb-modules-head">
