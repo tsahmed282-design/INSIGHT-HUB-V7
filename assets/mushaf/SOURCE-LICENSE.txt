@@ -1,0 +1,22 @@
+NOORANI HAFEZI MUSHAF ASSETS
+
+Layout:
+- Source: QUL — Indopak 15 lines - Qudratullah
+- 610 pages; page/line layout and word ranges
+- Layout data licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+- Resource: https://qul.tarteel.ai/resources/mushaf-layout/indopak-15-lines-layout-qudratullah
+- Licence: https://qul.tarteel.ai/resources/mushaf-layout/indopak-15-lines-layout-qudratullah?tab=licence
+
+Arabic script:
+- Source: QUL — Indopak Nastaleeq Script (word by word)
+- Resource: https://qul.tarteel.ai/resources/quran-script/indopak-nastaleeq-script-word-by-word
+- Resource licence/terms: Sadaqa-e-Jaria; check the resource terms before redistribution.
+
+Font:
+- Source: QUL — IndoPak Nastaleeq Font
+- Resource: https://qul.tarteel.ai/resources/font/indopak-nastaleeq-font
+- Resource licence/terms: Sadaqa-e-Jaria; check the resource terms before redistribution.
+
+Important:
+This package contains Unicode text, layout metadata and a font. It does not contain scans or images of printed Mushaf pages.
+Keep source attribution in the app. Verify the current licence terms before publishing the assets publicly.
