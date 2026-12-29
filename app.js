@@ -1052,4 +1052,4 @@ if(!document.querySelector('#mushafReaderStyles')){
  `;
  document.head.appendChild(style);
 }
-});
+})();
