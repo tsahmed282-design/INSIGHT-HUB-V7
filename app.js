@@ -38,10 +38,10 @@ function home(){
   '<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>'
  ).join('');
 
- const quick=['quran','prayer','hadith','dua'].map(id=>{
+ const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge'].map(id=>{
   const m=modules.find(x=>x[0]===id);
   return '<button class="home-quick-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><b>'+m[2]+'</b></button>';
- }).join('');
+}).join('');
 
  return head('আসসালামু আলাইকুম','আপনার প্রতিদিনের ইবাদত, জ্ঞান ও আত্মউন্নয়নের সঙ্গী.') +
 
