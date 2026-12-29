@@ -3,8 +3,17 @@
 
 // New cache version forces the updated app shell to be downloaded.
 
-const CACHE_NAME = 'insight-hub-v7-3-quran-114-1';
-const APP_SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
+const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-1';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.json',
+  './assets/mushaf/mushaf-layout.json',
+  './assets/mushaf/mushaf-words.json',
+  './assets/mushaf/indopak-nastaleeq.ttf'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(
