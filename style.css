@@ -1306,3 +1306,265 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
   .mushaf-surah strong{font-size:24px}
   .mushaf-nav .btn{font-size:13px;padding:9px 11px}
 }
+
+/* =========================================
+   INSIGHT HUB — UNIFIED THEME CONTRAST FIX
+   Light + Dark Mode
+   Premium gradient icons remain unchanged
+========================================= */
+
+/* Theme variables */
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+  --bg: #f6f5ef;
+  --surface: #fffdf7;
+  --surface2: #edf4ed;
+  --text: #15352a;
+  --muted: #52685d;
+  --line: #d5e1d8;
+  --green: #07513e;
+  --green2: #087b55;
+  --gold: #9a7028;
+  --danger: #a33d36;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101a16;
+  --surface: #18251f;
+  --surface2: #24372d;
+  --text: #f0f5f1;
+  --muted: #c0cec4;
+  --line: #40564a;
+  --green: #a2dfbd;
+  --green2: #72c99d;
+  --gold: #edca80;
+  --danger: #ffaaa3;
+}
+
+/* Main text */
+body,
+.main-content,
+.ih-dashboard {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.main-content :where(
+  h1, h2, h3, h4, p, li,
+  label, strong, b, td, th
+) {
+  color: inherit;
+}
+
+.main-content :where(
+  .muted, .page-head p, .eyebrow,
+  .field label, .stat small,
+  .app-footer, .empty
+) {
+  color: var(--muted);
+}
+
+/* Standard cards and content panels */
+.main-content :where(
+  .card, .list-row, .notice,
+  .home-stat, .home-quick-card,
+  .ih-stat-card, .ih-menu-card,
+  .mb-stat, .mb-module
+) {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.main-content :where(
+  .card, .list-row, .ih-stat-card,
+  .ih-menu-card, .mb-stat
+) {
+  background-color: var(--surface);
+}
+
+/* Dashboard descriptions */
+.home-stat strong,
+.home-quick-card b,
+.ih-stat-card strong,
+.ih-menu-text,
+.mb-stat strong,
+.mb-module-name {
+  color: var(--text);
+}
+
+.home-stat small,
+.home-quick-card small,
+.ih-stat-top,
+.ih-stat-caption,
+.ih-footer,
+.mb-stat p,
+.mb-stat strong small {
+  color: var(--muted);
+}
+
+/* Forms and input fields */
+.main-content :where(input, select, textarea) {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+
+.main-content :where(input, select, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.main-content :where(input, select, textarea):focus {
+  border-color: var(--green);
+  outline-color: var(--green);
+}
+
+/* Navigation */
+.side-nav-item,
+.bottom-nav button {
+  color: var(--muted);
+}
+
+.side-nav-item.active,
+.side-nav-item:hover,
+.bottom-nav button.active {
+  color: var(--green);
+}
+
+/* Secondary buttons and tags */
+.btn.secondary {
+  color: var(--green);
+  background: var(--surface2);
+  border-color: var(--line);
+}
+
+.tag {
+  color: var(--green);
+  background: var(--surface2);
+}
+
+.notice {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* Prayer panel */
+.mb-prayer {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.mb-prayer-heading h3,
+.mb-countdown {
+  color: var(--text);
+}
+
+.mb-prayer-heading small,
+.mb-section-head small,
+.mb-verse > small {
+  color: var(--muted);
+}
+
+/* Verse panels */
+.ih-verse-card,
+.mb-verse {
+  color: #244632;
+}
+
+.ih-verse-card p,
+.mb-verse p {
+  color: #244632;
+}
+
+.ih-verse-card small,
+.mb-verse > span {
+  color: #725522;
+}
+
+/* Dark mode special panels */
+[data-theme="dark"] .mb-prayer {
+  background: #1b3026;
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .mb-prayer-heading h3,
+[data-theme="dark"] .mb-countdown {
+  color: #f0f5f1;
+}
+
+[data-theme="dark"] .mb-prayer-heading small,
+[data-theme="dark"] .mb-section-head small {
+  color: #d4c49d;
+}
+
+[data-theme="dark"] .mb-verse,
+[data-theme="dark"] .ih-verse-card {
+  background: linear-gradient(135deg, #263b2e, #1c3025);
+  border-color: #52664f;
+  color: #f0f1e5;
+}
+
+[data-theme="dark"] .mb-verse p,
+[data-theme="dark"] .ih-verse-card p {
+  color: #f0f1e5;
+}
+
+[data-theme="dark"] .mb-verse > span,
+[data-theme="dark"] .mb-verse > small,
+[data-theme="dark"] .ih-verse-card small {
+  color: #e4cc91;
+}
+
+[data-theme="dark"] .ih-verse-arabic,
+[data-theme="dark"] .mb-verse-arabic {
+  color: #f0dba8;
+}
+
+/* Keep gradient icon artwork and hero text intact */
+.mb-module-icon,
+.mb-module-icon svg {
+  color: #fff !important;
+  stroke: #fff;
+}
+
+.home-hero,
+.ih-welcome,
+.mb-welcome,
+.hero {
+  color: #fff;
+}
+
+.home-hero p,
+.ih-welcome p,
+.mb-welcome p,
+.hero p {
+  color: #e5eee8;
+}
+
+/* Tables */
+.main-content .table th {
+  color: var(--muted);
+}
+
+.main-content .table td {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+/* Toast and status */
+.toast {
+  background: #14271e;
+  color: #fff;
+}
+
+/* Accessibility: visible focus */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
