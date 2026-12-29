@@ -1595,22 +1595,31 @@ textarea:focus-visible {
   color: #f0f5f1 !important;
 }
 
-/* FIX: Dashboard Prayer Card Light Mode */
-:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer,
-:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer * {
+
+/* Dashboard Countdown — Clear Contrast in Both Themes */
+
+:root:not([data-theme="dark"]) #homePrayerCountdown {
+  color: #15352a !important;
+  background: #eaf3ec !important;
+  border: 1px solid #bfd5c5 !important;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 800;
+}
+
+:root[data-theme="dark"] #homePrayerCountdown {
+  color: #f0f5f1 !important;
+  background: #24372d !important;
+  border: 1px solid #40564a !important;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 800;
+}
+
+:root:not([data-theme="dark"]) #homePrayerTitle {
   color: #15352a !important;
 }
 
-:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer {
-  background: #ffffff !important;
-  border: 1px solid #cbded1 !important;
-}
-
-:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer .mb-prayer-link {
-  background: #07513e !important;
-  color: #ffffff !important;
-}
-
-:root:not([data-theme="dark"]) .mb-dashboard .mb-prayer .mb-prayer-link span {
-  color: #ffffff !important;
+:root[data-theme="dark"] #homePrayerTitle {
+  color: #f0f5f1 !important;
 }
