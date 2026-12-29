@@ -3,7 +3,7 @@
 
 // New cache version forces the updated app shell to be downloaded.
 
-const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-1';
+const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-2';
 const APP_SHELL = [
   './',
   './index.html',
