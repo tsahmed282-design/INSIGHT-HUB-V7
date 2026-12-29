@@ -27,18 +27,31 @@ function home(){
  const done=Object.values(data.prayers[today()]||{}).filter(Boolean).length;
  const dhikr=Object.values(data.tasbih).reduce((a,b)=>a+(Number(b)||0),0);
  const date=new Date().toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'});
- const quick=[['quran','۞','আল-কুরআন','তিলাওয়াত ও বুকমার্ক'],['dua','☼','দোয়া ও যিকির','প্রতিদিনের মাসনূন দোয়া'],['tasbih','◎','ডিজিটাল তাসবিহ','যিকিরের হিসাব'],['hadith','▤','হাদিস লাইব্রেরি','হাদিস পড়ুন']];
- const quickPages=new Set(quick.map(x=>x[0]));
+
+ const groups=[
+  {en:'WORSHIP & DEEDS',title:'ইবাদত ও আমল',items:['quran','prayer','qibla','dua','tasbih','tracker']},
+  {en:'ISLAMIC KNOWLEDGE',title:'ইসলামি জ্ঞান',items:['hadith','calendar','knowledge']},
+  {en:'USEFUL TOOLS',title:'প্রয়োজনীয় টুলস',items:['zakat','personal','studio','settings']}
+ ];
+
+ const cards=ids=>modules.filter(m=>ids.includes(m[0])).map(m=>
+  '<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>'
+ ).join('');
+
  return head('আসসালামু আলাইকুম','আপনার প্রতিদিনের ইবাদত, জ্ঞান ও আত্মউন্নয়নের সঙ্গী.') +
- '<section class="home-hero"><div class="home-hero-top"><span class="home-kicker">YOUR ISLAMIC COMPANION</span><span class="home-mark">✦</span></div><div class="home-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>আজকের দিনটি হোক বরকতময়</h2><p>ছোট ছোট নেক আমল, নিয়মিত শিক্ষা এবং সুন্দর অভ্যাসে গড়ে উঠুক প্রতিটি দিন।</p><div class="home-date-row"><span>▦ ' + date + '</span><span dir="rtl">' + esc(hijriArabic()) + '</span></div></section>' +
- '<section class="home-prayer-card"><div class="home-prayer-top"><div><span class="home-kicker">SALAH • ' + esc(data.settings.city||'Sylhet') + '</span><h2 id="homePrayerTitle">পরবর্তী নামাজ</h2></div><span class="home-prayer-icon">◷</span></div><div id="homePrayerCountdown" class="home-countdown">নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।</div><button class="home-prayer-link" data-page="prayer">নামাজের সময় দেখুন <span>→</span></button></section>' +
- '<div class="home-stats">' +
- [['◷',done.toLocaleString('bn-BD')+'/৫','আজকের নামাজ'],['۞',data.bookmarks.length.toLocaleString('bn-BD'),'কুরআন বুকমার্ক'],['◎',dhikr.toLocaleString('bn-BD'),'মোট তাসবিহ']].map(x=>'<div class="home-stat"><span class="home-stat-icon">'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('') +
- '</div><div class="home-section-heading"><div><span class="home-kicker">START HERE</span><h2>দ্রুত প্রবেশ</h2></div></div>' +
- '<div class="home-quick-grid">' + quick.map(x=>'<button class="home-quick-card" data-page="'+x[0]+'"><span class="home-quick-icon">'+x[1]+'</span><span><b>'+x[2]+'</b><small>'+x[3]+'</small></span><i>↗</i></button>').join('') + '</div>' +
- '<div class="home-section-heading"><div><span class="home-kicker">EXPLORE INSIGHT HUB</span><h2>সকল ফিচার</h2></div></div><div class="home-module-grid">' +
- modules.slice(1).filter(m=>!quickPages.has(m[0])).map(m=>'<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>').join('') +
- '</div><div class="home-footer-note">আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।</div>';
+ '<section class="home-hero"><div class="home-hero-top"><span class="home-kicker">YOUR ISLAMIC COMPANION</span><span class="home-mark">✦</span></div><div class="home-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>আজকের দিনটি হোক বরকতময়</h2><p>ছোট ছোট নেক আমল, নিয়মিত শিক্ষা এবং সুন্দর অভ্যাসে গড়ে উঠুক প্রতিটি দিন।</p><div class="home-date-row"><span>▦ '+date+'</span><span dir="rtl">'+esc(hijriArabic())+'</span></div></section>' +
+
+ '<section class="home-prayer-card"><div class="home-prayer-top"><div><span class="home-kicker">SALAH • '+esc(data.settings.city||'Sylhet')+'</span><h2 id="homePrayerTitle">পরবর্তী নামাজ</h2></div><span class="home-prayer-icon">◷</span></div><div id="homePrayerCountdown" class="home-countdown">নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।</div><button class="home-prayer-link" data-page="prayer">নামাজের সময় দেখুন <span>→</span></button></section>' +
+
+ '<div class="home-stats">'+
+ [['◷',done.toLocaleString('bn-BD')+'/৫','আজকের নামাজ'],['۞',data.bookmarks.length.toLocaleString('bn-BD'),'কুরআন বুকমার্ক'],['◎',dhikr.toLocaleString('bn-BD'),'মোট তাসবিহ']].map(x=>'<div class="home-stat"><span class="home-stat-icon">'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')+
+ '</div>' +
+
+ groups.map(g=>
+  '<section class="home-feature-section"><div class="home-section-heading"><div><span class="home-kicker">'+g.en+'</span><h2>'+g.title+'</h2></div></div><div class="home-module-grid">'+cards(g.items)+'</div></section>'
+ ).join('') +
+
+ '<div class="home-footer-note">আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।</div>';
 }
 const surahs=[[1,'আল-ফাতিহা','الفاتحة'],[2,'আল-বাকারা','البقرة'],[3,'আলে ইমরান','آل عمران'],[18,'আল-কাহফ','الكهف'],[36,'ইয়াসিন','يس'],[55,'আর-রহমান','الرحمن'],[56,'আল-ওয়াকিয়া','الواقعة'],[67,'আল-মুলক','الملك'],[78,'আন-নাবা','النبأ'],[85,'আল-বুরুজ','البروج'],[96,'আল-আলাক','العلق'],[97,'আল-কদর','القدر'],[112,'আল-ইখলাস','الإخلاص'],[113,'আল-ফালাক','الفلق'],[114,'আন-নাস','الناس']];
 const DB_NAME='InsightHubQuranV71', STORE='surahs';
