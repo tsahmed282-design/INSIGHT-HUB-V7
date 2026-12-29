@@ -977,3 +977,33 @@ html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text)
     height:28px;
   }
 }
+
+/* Dashboard stat shortcuts */
+.mb-stats.mb-stat-module-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:11px;
+}
+.mb-stat-module-grid .mb-stat-action{
+ width:100%;
+ min-width:0;
+ min-height:118px;
+ cursor:pointer;
+ font-family:inherit;
+ color:var(--text);
+}
+.mb-stat-module-grid .mb-stat-value{
+ font-size:19px;
+ font-weight:800;
+ color:var(--text);
+ line-height:1.2;
+}
+.mb-stat-module-grid .mb-stat-value small{
+ font-size:11px;
+ color:var(--muted);
+ font-weight:700;
+}
+@media(max-width:480px){
+ .mb-stat-module-grid .mb-stat-action{min-height:108px}
+ .mb-stat-module-grid .mb-stat-value{font-size:17px}
+}
