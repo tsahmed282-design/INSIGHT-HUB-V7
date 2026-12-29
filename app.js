@@ -42,23 +42,10 @@ function home(){
   year:'numeric'
  });
 
- const hijri=hijriArabic();
- const bookmarks=data.bookmarks.length;
- const dhikr=Object.values(data.tasbih)
-  .reduce((sum,n)=>sum+(Number(n)||0),0);
-
- const quick=[
-  ['quran','۞','Al-Quran Pro','কুরআন পড়ুন'],
-  ['prayer','◷','Salah & Prayer','নামাজের সময়'],
-  ['qibla','➤','Qibla Tracker','কিবলার দিক'],
-  ['hadith','▤','Hadith Library','হাদিস পড়ুন'],
-  ['dua','☼','Dua & Adhkar','দোয়া ও যিকির'],
-  ['tasbih','◎','Digital Tasbih','তাসবিহ গণনা'],
-  ['tracker','✓','Amal Tracker','আমলের হিসাব'],
-  ['knowledge','✧','Islamic Knowledge','ইসলামি জ্ঞান'],
-  ['studio','✎','Sufiyan Insight','ইসলামি কনটেন্ট'],
-  ['more','▦','More Apps','আরও বিভাগ']
- ];
+ const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge'].map(id=>{
+  const m=modules.find(x=>x[0]===id);
+  return '<button class="home-quick-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><b>'+m[2]+'</b></button>';
+}).join('');
 
  return `
  <section class="home-hero">
