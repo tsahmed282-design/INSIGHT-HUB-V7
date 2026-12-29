@@ -42,10 +42,9 @@ function home(){
   year:'numeric'
  });
 
- const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge'].map(id=>{
-  const m=modules.find(x=>x[0]===id);
-  return '<button class="home-quick-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><b>'+m[2]+'</b></button>';
- });
+ const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge']
+  .map(id=>modules.find(x=>x[0]===id))
+  .filter(Boolean);
 
  return `
  <section class="home-hero">
