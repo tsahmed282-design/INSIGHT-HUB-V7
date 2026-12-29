@@ -24,42 +24,115 @@ function go(page){currentPage=page;$('#sidebar').classList.remove('open');render
 function head(t,s='Your daily companion for faith and growth'){return `<div class="page-head"><div><div class="eyebrow">INSIGHT HUB • PREMIUM</div><h1>${t}</h1><p>${s}</p></div></div>`;}
 function hijriArabic(d=new Date()){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(d);}catch(e){return new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Dhaka'}).format(d);}}
 function home(){
- const done=Object.values(data.prayers[today()]||{}).filter(Boolean).length;
- const dhikr=Object.values(data.tasbih).reduce((a,b)=>a+(Number(b)||0),0);
- const date=new Date().toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const todayDate=today();
+ const record=data.goals[todayDate]||{};
+ const prayers=data.prayers[todayDate]||{};
+ const tasks=['Fajr','Dhuhr','Asr','Maghrib','Isha','Quran','Tahajjud','Dhikr','Istighfar','Salawat'];
+ const done=tasks.filter(t=>
+  ['Fajr','Dhuhr','Asr','Maghrib','Isha'].includes(t)
+   ? !!prayers[t] || !!record[t]
+   : !!record[t]
+ ).length;
 
- const groups=[
-  {en:'WORSHIP & DEEDS',title:'ইবাদত ও আমল',items:['quran','prayer','qibla','dua','tasbih','tracker']},
-  {en:'ISLAMIC KNOWLEDGE',title:'ইসলামি জ্ঞান',items:['hadith','calendar','knowledge']},
-  {en:'USEFUL TOOLS',title:'প্রয়োজনীয় টুলস',items:['zakat','personal','studio','settings']}
- ];
-
- const cards=ids=>modules.filter(m=>ids.includes(m[0])).map(m=>
-  '<button class="module-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><span><b>'+m[2]+'</b><small>বিভাগ খুলুন →</small></span></button>'
- ).join('');
+ const date=new Date().toLocaleDateString('bn-BD',{
+  timeZone:'Asia/Dhaka',
+  weekday:'long',
+  day:'numeric',
+  month:'long',
+  year:'numeric'
+ });
 
  const quick=['quran','prayer','hadith','dua','tasbih','tracker','qibla','calendar','zakat','knowledge'].map(id=>{
   const m=modules.find(x=>x[0]===id);
   return '<button class="home-quick-card" data-page="'+m[0]+'"><span class="mi">'+m[1]+'</span><b>'+m[2]+'</b></button>';
 }).join('');
 
- return head('আসসালামু আলাইকুম','আপনার প্রতিদিনের ইবাদত, জ্ঞান ও আত্মউন্নয়নের সঙ্গী.') +
+ return `
+ <section class="home-hero">
+  <div class="home-hero-top">
+   <span class="home-kicker">INSIGHT HUB • PREMIUM</span>
+   <span class="home-mark">✦</span>
+  </div>
+  <div class="home-bismillah">
+   بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+  </div>
+  <h2>আসসালামু আলাইকুম 👋</h2>
+  <p>আল্লাহর পথে এগিয়ে চলুন, শিখুন এবং আমল করুন।</p>
+  <div class="home-date-row">
+   <span>▦ ${date}</span>
+   <span dir="rtl">${esc(hijri)}</span>
+  </div>
+ </section>
 
- '<section class="home-hero"><div class="home-hero-top"><span class="home-kicker">YOUR ISLAMIC COMPANION</span><span class="home-mark">✦</span></div><div class="home-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h2>আজকের দিনটি হোক বরকতময়</h2><p>ছোট ছোট নেক আমল, নিয়মিত শিক্ষা এবং সুন্দর অভ্যাসে গড়ে উঠুক প্রতিটি দিন।</p><div class="home-date-row"><span>▦ '+date+'</span><span dir="rtl">'+esc(hijriArabic())+'</span></div></section>' +
+ <section class="home-prayer-card">
+  <div class="home-prayer-top">
+   <div>
+    <span class="home-kicker">NEXT PRAYER</span>
+    <h2 id="homePrayerTitle">পরবর্তী নামাজ</h2>
+   </div>
+   <span class="home-prayer-icon">◷</span>
+  </div>
+  <div id="homePrayerCountdown" class="home-countdown">
+   নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।
+  </div>
+  <button class="home-prayer-link" data-page="prayer">
+   নামাজের সময় দেখুন →
+  </button>
+ </section>
 
- '<section class="home-prayer-card"><div class="home-prayer-top"><div><span class="home-kicker">SALAH • '+esc(data.settings.city||'Sylhet')+'</span><h2 id="homePrayerTitle">পরবর্তী নামাজ</h2></div><span class="home-prayer-icon">◷</span></div><div id="homePrayerCountdown" class="home-countdown">নামাজের সময় আনতে Prayer বিভাগে GPS বা শহর ব্যবহার করুন।</div><button class="home-prayer-link" data-page="prayer">নামাজের সময় দেখুন <span>→</span></button></section>' +
+ <section class="home-stats">
+  <div class="home-stat">
+   <span class="home-stat-icon">✓</span>
+   <div>
+    <strong>${done} / ১০</strong>
+    <small>আজকের আমল</small>
+   </div>
+   <span>→</span>
+  </div>
+  <div class="home-stat">
+   <span class="home-stat-icon">۞</span>
+   <div>
+    <strong>${bookmarks.toLocaleString('bn-BD')}</strong>
+    <small>কুরআন বুকমার্ক</small>
+   </div>
+   <span>→</span>
+  </div>
+ </section>
 
- '<section class="home-quick-section"><div class="home-section-heading"><div><span class="home-kicker">QUICK ACCESS</span><h2>দ্রুত প্রবেশ</h2></div></div><div class="home-quick-grid">'+quick+'</div></section>' +
+ <section class="home-quick-section">
+  <div class="home-section-heading">
+   <div>
+    <span class="home-kicker">YOUR DAILY COMPANION</span>
+    <h2>✦ দ্রুত অ্যাক্সেস ✦</h2>
+   </div>
+  </div>
 
- '<div class="home-stats">'+
- [['◷',done.toLocaleString('bn-BD')+'/৫','আজকের নামাজ'],['۞',data.bookmarks.length.toLocaleString('bn-BD'),'কুরআন বুকমার্ক'],['◎',dhikr.toLocaleString('bn-BD'),'মোট তাসবিহ']].map(x=>'<div class="home-stat"><span class="home-stat-icon">'+x[0]+'</span><strong>'+x[1]+'</strong><small>'+x[2]+'</small></div>').join('')+
- '</div>' +
+  <div class="home-quick-grid">
+   ${quick.map((item,i)=>`
+    <button class="home-quick-card" data-page="${item[0]}">
+     <span class="mi">${item[1]}</span>
+     <b>${item[2]}</b>
+     <small>${item[3]}</small>
+    </button>
+   `).join('')}
+  </div>
+ </section>
 
- groups.map(g=>
-  '<section class="home-feature-section"><div class="home-section-heading"><div><span class="home-kicker">'+g.en+'</span><h2>'+g.title+'</h2></div></div><div class="home-module-grid">'+cards(g.items)+'</div></section>'
- ).join('') +
+ <section class="home-prayer-card home-inspiration">
+  <div class="home-bismillah">
+   إِنَّ مَعَ الْعُسْرِ يُسْرًا
+  </div>
+  <p>নিশ্চয়ই কষ্টের সাথে রয়েছে স্বস্তি।</p>
+  <small>সূরা আশ-শারহ, ৯৪:৬</small>
+  <button class="home-prayer-link" data-page="dua">
+   শুকরিয়া ✦
+  </button>
+ </section>
 
- '<div class="home-footer-note">আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।</div>';
+ <div class="home-footer-note">
+  আল্লাহর সন্তুষ্টির উদ্দেশ্যে শিখুন, আমল করুন এবং কল্যাণ ছড়িয়ে দিন।
+ </div>
+ `;
 }
 const surahs=[[1,'আল-ফাতিহা','الفاتحة'],[2,'আল-বাকারা','البقرة'],[3,'আলে ইমরান','آل عمران'],[18,'আল-কাহফ','الكهف'],[36,'ইয়াসিন','يس'],[55,'আর-রহমান','الرحمن'],[56,'আল-ওয়াকিয়া','الواقعة'],[67,'আল-মুলক','الملك'],[78,'আন-নাবা','النبأ'],[85,'আল-বুরুজ','البروج'],[96,'আল-আলাক','العلق'],[97,'আল-কদর','القدر'],[112,'আল-ইখলাস','الإخلاص'],[113,'আল-ফালাক','الفلق'],[114,'আন-নাস','الناس']];
 const DB_NAME='InsightHubQuranV71', STORE='surahs';
