@@ -2,8 +2,8 @@
 'use strict';
 
 // New cache version forces the updated app shell to be downloaded.
-const CACHE_NAME = 'insight-hub-v7-3-dashboard-hadith-2';
 
+const CACHE_NAME = 'insight-hub-v7-3-dua-30-1';
 const APP_SHELL = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', event => {
