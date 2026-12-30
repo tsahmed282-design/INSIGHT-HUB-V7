@@ -219,7 +219,7 @@ makharij: `
     <strong class="mb-stat-value">${done}<small>/১০</small></strong>
    </button>
    <button class="mb-module mb-stat-action" data-page="quran" aria-label="কুরআন বুকমার্ক খুলুন">
-    <span class="mb-module-icon mb-color-1">${icon('quran')}</span>
+    <span class="mb-module-icon mb-emoji-icon">🔖</span>
     <span class="mb-module-name">কুরআন বুকমার্ক</span>
     <strong class="mb-stat-value">${bookmarks.toLocaleString('bn-BD')}</strong>
    </button>
