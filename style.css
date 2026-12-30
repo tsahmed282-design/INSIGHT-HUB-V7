@@ -1880,84 +1880,44 @@ textarea:focus-visible {
 }
 
 
-/* DASHBOARD PREMIUM EMOJI ICONS */
+/* INSIGHT HUB — PREMIUM PNG DASHBOARD ICONS */
 
-.mb-module-grid .mb-emoji-icon{
-  width:46px!important;
-  height:46px!important;
-  border-radius:15px!important;
-  display:grid!important;
-  place-items:center!important;
-  font-size:25px!important;
-  color:inherit!important;
-  border:1px solid rgba(100,120,100,.10)!important;
-  box-shadow:0 4px 10px rgba(30,50,40,.07)!important;
+.mb-module-grid .mb-emoji-icon,
+.mb-stat-module-grid .mb-emoji-icon {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  border-radius: 15px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
 }
 
-.mb-module-grid .mb-emoji-icon:after{
-  display:none!important;
+.mb-module-grid .mb-emoji-icon::after,
+.mb-stat-module-grid .mb-emoji-icon::after {
+  display: none !important;
+  content: none !important;
 }
 
-.mb-module-grid .mb-module:nth-child(8n+1) .mb-emoji-icon{background:#fff0d9!important}
-.mb-module-grid .mb-module:nth-child(8n+2) .mb-emoji-icon{background:#e5efff!important}
-.mb-module-grid .mb-module:nth-child(8n+3) .mb-emoji-icon{background:#e3f6eb!important}
-.mb-module-grid .mb-module:nth-child(8n+4) .mb-emoji-icon{background:#f2eaff!important}
-.mb-module-grid .mb-module:nth-child(8n+5) .mb-emoji-icon{background:#ffe8e8!important}
-.mb-module-grid .mb-module:nth-child(8n+6) .mb-emoji-icon{background:#e5f4f4!important}
-.mb-module-grid .mb-module:nth-child(8n+7) .mb-emoji-icon{background:#f4e9dc!important}
-.mb-module-grid .mb-module:nth-child(8n) .mb-emoji-icon{background:#e9edf0!important}
-
-/* TODAY AMAL EMOJI ICONS */
-.mb-stat-module-grid .mb-emoji-icon{
-  width:46px!important;
-  height:46px!important;
-  border-radius:15px!important;
-  display:grid!important;
-  place-items:center!important;
-  font-size:25px!important;
-  color:inherit!important;
-  border:1px solid rgba(100,120,100,.10)!important;
-  box-shadow:0 4px 10px rgba(30,50,40,.07)!important;
-  background:#e3f6eb!important;
+.mb-module-grid .mb-emoji-icon img,
+.mb-stat-module-grid .mb-emoji-icon img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 15px !important;
 }
 
-.mb-stat-module-grid .mb-stat-action:nth-child(2) .mb-emoji-icon{
-  background:#e5efff!important;
-}
-
-/* SIRAJEE SHEIKH — APP HEADINGS */
-@font-face {
-  font-family: 'SirajeeSheikh';
-  src: url('https://beta.lipighor.com/assets/webfonts/?font=SirajeeSheikh') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* All Bengali Headings */
-h1, h2, h3, h4, h5, h6,
-.mb-module-name,
-.home-quick-card b,
-.module-card b,
-.life-tile-title {
-  font-family: 'SirajeeSheikh', 'Hind Siliguri', sans-serif !important;
-}
-
-/* SIRAJEE SHEIKH — ALL APP HEADLINES */
-.page-head h1,
-.hero h2,
-.section-title,
-.card h2,
-.card h3,
-.mb-prayer-heading h3,
-.mb-section-head h3,
-.mb-modules-head h3,
-.life-section-heading h2,
-.ih-section-title h2,
-.ih-panel-heading h2,
-.mb-module-name,
-.home-quick-card b,
-.module-card b,
-.life-tile-title {
-  font-family: 'SirajeeSheikh', 'Hind Siliguri', sans-serif !important;
+@media (max-width: 480px) {
+  .mb-module-grid .mb-emoji-icon,
+  .mb-stat-module-grid .mb-emoji-icon {
+    width: 46px !important;
+    height: 46px !important;
+  }
 }
