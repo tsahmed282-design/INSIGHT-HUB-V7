@@ -504,6 +504,123 @@ function qibla(){
 }
 function calendar(){const now=new Date(),h=hijriArabic(now);return `${head('Islamic Calendar','বাংলাদেশের স্থানীয় তারিখ অনুযায়ী হিজরি তারিখ।')}<section class="card"><div class="eyebrow">TODAY • HIJRI DATE</div><h2 style="font-size:27px" dir="rtl">${esc(h)}</h2><p class="muted">Gregorian: ${now.toLocaleDateString('bn-BD',{timeZone:'Asia/Dhaka',dateStyle:'full'})}</p></section><div class="notice">হিজরি তারিখ Umm al-Qura ক্যালেন্ডার অনুযায়ী দেখানো হয়। বাংলাদেশের স্থানীয় চাঁদ দেখার ঘোষণায় এক দিনের পার্থক্য হতে পারে।</div>`;}
 function zakat(){return `${head('Zakat Calculator','প্রাথমিক হিসাবের সহায়ক। জটিল সম্পদের ক্ষেত্রে আলেমের পরামর্শ নিন।')}<section class="card"><div class="field"><label>যোগ্য সম্পদ (BDT)</label><input type="number" id="assets" min="0" value="0"></div><div class="field"><label>তাৎক্ষণিক পরিশোধযোগ্য দায় (BDT)</label><input type="number" id="debts" min="0" value="0"></div><div class="field"><label>নিসাব সীমা (BDT)</label><input type="number" id="nisab" min="0" value="0"></div><button class="btn" id="calcZakat">হিসাব করুন</button><div id="zakatResult" class="notice">হিসাবের ফল এখানে দেখা যাবে।</div></section>`;}
+ let lifeView = 'dashboard';
+
+function lifePage(){
+ const life = data.life || (data.life = clone(defaults.life));
+ const todayKey = today();
+ const tasks = life.tasks.filter(x => x.date === todayKey);
+ const done = tasks.filter(x => x.done).length;
+ const studyMinutes = life.study
+  .filter(x => x.date === todayKey)
+  .reduce((n,x) => n + (Number(x.minutes)||0),0);
+ const spent = life.expenses
+  .filter(x => x.date === todayKey)
+  .reduce((n,x) => n + (Number(x.amount)||0),0);
+
+ const items = [
+  ['goals','🎯','লক্ষ্য ও স্বপ্ন','লক্ষ্য নির্ধারণ ও অগ্রগতি'],
+  ['planner','🗓️','স্মার্ট প্ল্যানার','দৈনিক ও মাসিক পরিকল্পনা'],
+  ['tasks','✅','টাস্ক ও অভ্যাস','কাজের তালিকা ও অভ্যাস'],
+  ['student','📚','স্টুডেন্ট কর্নার','পড়াশোনা ও পরীক্ষার প্রস্তুতি'],
+  ['teacher','🧑‍🏫','টিচার কর্নার','ক্লাস ও পাঠ পরিকল্পনা'],
+  ['diary','📔','আমার ডায়েরি','ব্যক্তিগত জার্নাল'],
+  ['money','💰','মানি ম্যানেজার','দৈনিক খরচের হিসাব'],
+  ['library','📖','পার্সোনাল লাইব্রেরি','বই ও শেখার রিসোর্স'],
+  ['notes','📝','ব্যক্তিগত নোট','আগের সংরক্ষিত নোট']
+ ];
+
+ if(lifeView !== 'dashboard'){
+  const item = items.find(x => x[0] === lifeView);
+
+  if(lifeView === 'notes'){
+   const notes = data.notes.filter(n => n.kind === 'personal');
+
+   return `${head('ব্যক্তিগত নোট','আপনার সংরক্ষিত ব্যক্তিগত লেখা')}
+   <button class="btn secondary" id="lifeBack">← Dashboard</button>
+   <section class="card" style="margin-top:14px">
+    <div class="field">
+     <label>শিরোনাম</label>
+     <input id="noteTitle" placeholder="শিরোনাম লিখুন">
+    </div>
+    <div class="field">
+     <label>বিস্তারিত</label>
+     <textarea id="noteBody" placeholder="এখানে লিখুন..."></textarea>
+    </div>
+    <button class="btn" id="saveNote">নোট সংরক্ষণ</button>
+   </section>
+   <h2 class="section-title">সংরক্ষিত লেখা</h2>
+   <div class="list">
+    ${notes.map(n=>`
+     <article class="card">
+      <b>${esc(n.title)}</b>
+      <p>${esc(n.body)}</p>
+      <button class="btn danger" data-delete-note="${n.id}">মুছুন</button>
+     </article>
+    `).join('') || '<div class="empty">এখনো কোনো নোট নেই।</div>'}
+   </div>`;
+  }
+
+  return `${head(item[2],item[3])}
+   <button class="btn secondary" id="lifeBack">← Dashboard</button>
+   <section class="card life-coming">
+    <div class="life-coming-icon">${item[1]}</div>
+    <h2>${item[2]}</h2>
+    <p>${item[3]}</p>
+    <div class="notice">
+     এই বিভাগের বিস্তারিত ফিচার পরবর্তী ধাপে যুক্ত হবে।
+    </div>
+   </section>`;
+ }
+
+ return `${head('Personal Life','আপনার ব্যক্তিগত জীবন ব্যবস্থাপনার কেন্দ্র')}
+ <section class="life-hero">
+  <div class="life-hero-top">
+   <span>MY LIFE • MY GROWTH</span>
+   <span>${new Date().toLocaleDateString('bn-BD',{
+    timeZone:'Asia/Dhaka',
+    weekday:'long',
+    day:'numeric',
+    month:'long'
+   })}</span>
+  </div>
+  <h2>আজকের দিনটি গুছিয়ে শুরু করুন</h2>
+  <p>ছোট ছোট নিয়মিত পদক্ষেপই বড় অগ্রগতির ভিত্তি।</p>
+  <div class="life-hero-stats">
+   <div><strong>${done}/${tasks.length}</strong><small>আজকের কাজ</small></div>
+   <div><strong>${Math.floor(studyMinutes/60)}ঘ ${studyMinutes%60}মি</strong><small>আজকের পড়াশোনা</small></div>
+   <div><strong>৳${spent.toLocaleString('bn-BD')}</strong><small>আজকের খরচ</small></div>
+  </div>
+ </section>
+
+ <div class="life-section-heading">
+  <div><small>YOUR PERSONAL SPACE</small><h2>আপনার জীবন ব্যবস্থাপনা</h2></div>
+  <span>৯টি বিভাগ</span>
+ </div>
+
+ <div class="life-grid">
+  ${items.map((x,i)=>`
+   <button class="life-tile" data-life-view="${x[0]}">
+    <span class="life-tile-icon life-tone-${i%6}">${x[1]}</span>
+    <span class="life-tile-title">${x[2]}</span>
+    <small>${x[3]}</small>
+    <span class="life-tile-arrow">বিস্তারিত <b>→</b></span>
+   </button>
+  `).join('')}
+ </div>
+
+ <section class="life-tip">
+  <span>✦</span>
+  <div>
+   <b>একটি ভালো অভ্যাস দিয়ে শুরু করুন</b>
+   <p>আজকের গুরুত্বপূর্ণ কাজগুলো লিখে রাখুন এবং শেষ হলে টিক চিহ্ন দিন।</p>
+  </div>
+ </section>
+
+ <div class="life-local-note">
+  আপনার তথ্য এই ডিভাইসে সংরক্ষিত থাকবে।
+ </div>`;
+}
 function notesPage(kind){const title=kind==='studio'?'Insight Studio':'Personal Life',list=data.notes.filter(n=>n.kind===kind);return `${head(title,'ব্যক্তিগত লেখা ও কনটেন্ট সংরক্ষণ।')}<section class="card"><div class="field"><label>শিরোনাম</label><input id="noteTitle" placeholder="শিরোনাম লিখুন"></div><div class="field"><label>বিস্তারিত</label><textarea id="noteBody" placeholder="এখানে লিখুন..."></textarea></div><button class="btn" id="saveNote">সংরক্ষণ</button></section><h2 class="section-title">সংরক্ষিত লেখা</h2><div class="list">${list.map(n=>`<article class="card"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><button class="btn danger" data-delete-note="${n.id}">মুছুন</button></article>`).join('')||'<div class="empty">এখনো কিছু সংরক্ষণ করা হয়নি।</div>'}</div>`;}
 let bukhariOpen=false,bukhariSection=1,bukhariPage=1,bukhariRows=[];
 
