@@ -1835,3 +1835,46 @@ textarea:focus-visible {
  .life-tile-title{font-size:13px}
  .life-tile small{font-size:10px}
 }
+
+/* PERSONAL LIFE — CLEAR SEPARATE PREMIUM BOXES */
+.life-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:14px !important;
+}
+
+.life-tile{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  width:100% !important;
+  min-height:155px !important;
+  padding:16px !important;
+  background:var(--surface) !important;
+  color:var(--text) !important;
+  border:1.5px solid var(--line) !important;
+  border-radius:18px !important;
+  box-shadow:0 5px 16px rgba(0,0,0,.09) !important;
+}
+
+.life-tile-title{
+  color:var(--text) !important;
+  font-weight:800 !important;
+}
+
+.life-tile small,
+.life-tile-arrow{
+  color:var(--muted) !important;
+}
+
+.life-tile-arrow{
+  margin-top:auto !important;
+  padding-top:10px !important;
+  border-top:1px solid var(--line) !important;
+}
+
+@media(min-width:720px){
+  .life-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+}
