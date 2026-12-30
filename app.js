@@ -233,7 +233,7 @@ makharij: `
   <div class="mb-module-grid">
    ${quick.map((item,i)=>`
     <button class="mb-module" data-page="${item[0]}">
-     <span class="mb-module-icon mb-color-${i%8}">${icon(item[0])}</span>
+     <span class="mb-module-icon mb-emoji-icon">${emojiIcons[item[0]]||'✨'}</span>
      <span class="mb-module-name">${item[2]}</span>
     </button>
    `).join('')}
