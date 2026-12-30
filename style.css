@@ -1878,3 +1878,88 @@ textarea:focus-visible {
     grid-template-columns:repeat(3,minmax(0,1fr)) !important;
   }
 }
+
+/* DESKTOP DASHBOARD — PERSONAL LIFE STYLE ICONS */
+
+.mb-module-grid .mb-module-icon,
+.mb-stat-module-grid .mb-module-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid rgba(100,120,100,.10) !important;
+  box-shadow: none !important;
+  color: #176b50 !important;
+}
+
+.mb-module-grid .mb-module-icon:after,
+.mb-stat-module-grid .mb-module-icon:after {
+  display: none !important;
+}
+
+.mb-module-grid .mb-module-icon svg,
+.mb-stat-module-grid .mb-module-icon svg {
+  width: 25px !important;
+  height: 25px !important;
+  stroke: currentColor !important;
+  filter: none !important;
+  stroke-width: 1.8 !important;
+}
+
+/* Soft pastel icon colors */
+
+.mb-module-grid .mb-color-0,
+.mb-stat-module-grid .mb-color-0 {
+  background: #fff0d9 !important;
+  color: #a66a1d !important;
+}
+
+.mb-module-grid .mb-color-1,
+.mb-stat-module-grid .mb-color-1 {
+  background: #e5efff !important;
+  color: #536cbb !important;
+}
+
+.mb-module-grid .mb-color-2 {
+  background: #e3f6eb !important;
+  color: #287b50 !important;
+}
+
+.mb-module-grid .mb-color-3 {
+  background: #f2eaff !important;
+  color: #7956a8 !important;
+}
+
+.mb-module-grid .mb-color-4 {
+  background: #ffe8e8 !important;
+  color: #b65360 !important;
+}
+
+.mb-module-grid .mb-color-5 {
+  background: #e5f4f4 !important;
+  color: #287d83 !important;
+}
+
+.mb-module-grid .mb-color-6 {
+  background: #f4e9dc !important;
+  color: #a46c39 !important;
+}
+
+.mb-module-grid .mb-color-7 {
+  background: #e9edf0 !important;
+  color: #607483 !important;
+}
+
+[data-theme="dark"] .mb-module-grid .mb-module-icon,
+[data-theme="dark"] .mb-stat-module-grid .mb-module-icon {
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+@media(max-width:480px) {
+  .mb-module-grid .mb-module-icon,
+  .mb-stat-module-grid .mb-module-icon {
+    width: 42px !important;
+    height: 42px !important;
+  }
+}
