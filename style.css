@@ -1921,3 +1921,36 @@ textarea:focus-visible {
     height: 46px !important;
   }
 }
+
+/* FIX — DASHBOARD PNG ICON OVERFLOW */
+
+.mb-module-icon,
+.mb-emoji-icon {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+.mb-module-icon img,
+.mb-emoji-icon img {
+  display: block !important;
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  object-fit: contain !important;
+  position: relative !important;
+  z-index: 2 !important;
+  border-radius: 0 !important;
+}
+
+.mb-module-icon::after,
+.mb-emoji-icon::after {
+  pointer-events: none !important;
+}
