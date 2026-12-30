@@ -156,6 +156,27 @@ makharij: `
 };
 
  const quick=modules.filter(m=>m[0]!=='home');
+ const emojiIcons = {
+ quran:'📖',
+ prayer:'🕌',
+ qibla:'🧭',
+ hadith:'📜',
+ dua:'🤲',
+ tasbih:'📿',
+ tracker:'✅',
+ calendar:'🗓️',
+ zakat:'💰',
+ knowledge:'📚',
+ kalima:'☪️',
+ dhikrvirtues:'🌿',
+ masnoondua:'🤲',
+ makharij:'🗣️',
+ khutbah:'🎙️',
+ asmaul:'✨',
+ personal:'👤',
+ studio:'🎨',
+ settings:'⚙️'
+};
  const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]||'<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/>'}</svg>`;
 
  return `
