@@ -1906,3 +1906,21 @@ textarea:focus-visible {
 .mb-module-grid .mb-module:nth-child(8n+6) .mb-emoji-icon{background:#e5f4f4!important}
 .mb-module-grid .mb-module:nth-child(8n+7) .mb-emoji-icon{background:#f4e9dc!important}
 .mb-module-grid .mb-module:nth-child(8n) .mb-emoji-icon{background:#e9edf0!important}
+
+/* TODAY AMAL EMOJI ICONS */
+.mb-stat-module-grid .mb-emoji-icon{
+  width:46px!important;
+  height:46px!important;
+  border-radius:15px!important;
+  display:grid!important;
+  place-items:center!important;
+  font-size:25px!important;
+  color:inherit!important;
+  border:1px solid rgba(100,120,100,.10)!important;
+  box-shadow:0 4px 10px rgba(30,50,40,.07)!important;
+  background:#e3f6eb!important;
+}
+
+.mb-stat-module-grid .mb-stat-action:nth-child(2) .mb-emoji-icon{
+  background:#e5efff!important;
+}
