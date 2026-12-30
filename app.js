@@ -17,7 +17,7 @@ function loadData(){
   let raw=localStorage.getItem(KEY);
   if(!raw){raw=localStorage.getItem('insightHubV6Data');}
   const saved=raw?JSON.parse(raw):{};
-  return {...clone(defaults),...saved,settings:{...defaults.settings,...(saved.settings||{})},prayers:saved.prayers||{},tasbih:saved.tasbih||{},goals:saved.goals||{},bookmarks:saved.bookmarks||[],notes:saved.notes||[]};
+  return {...clone(defaults),...saved,settings:{...defaults.settings,...(saved.settings||{})},prayers:saved.prayers||{},tasbih:saved.tasbih||{},goals:saved.goals||{},bookmarks:saved.bookmarks||[],notes:saved.notes||[],life:{...clone(defaults.life),...(saved.life||{})}};
  }catch(e){return clone(defaults);}
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){toast('স্টোরেজ পূর্ণ। ব্যাকআপ নিয়ে কিছু ডেটা সরান।');}}
