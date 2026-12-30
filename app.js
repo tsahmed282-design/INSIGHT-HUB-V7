@@ -5,7 +5,7 @@ const KEY='insightHubV7Data';
 const bnDate = d => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
 const today = () => bnDate(new Date());
 const clone = x => JSON.parse(JSON.stringify(x));
-const defaults={prayers:{},tasbih:{},bookmarks:[],quranProgress:{},notes:[],settings:{city:'Sylhet',country:'Bangladesh',method:1,language:'bn',theme:'light'},goals:{},content:[]};
+const defaults={prayers:{},tasbih:{},bookmarks:[],quranProgress:{},notes:[],settings:{city:'Sylhet',country:'Bangladesh',method:1,language:'bn',theme:'light'},goals:{},content:[],life:{tasks:[],goals:[],study:[],expenses:[],diary:[],planner:[],library:[],teacher:[]}};
 let data=loadData(), currentPage='home', selectedSurah=1, selectedDhikr='দরুদ শরিফ', qiblaBearing=null, compassHandler=null, prayerTimesToday=null, prayerTick=null, touchTasbihEnabled=true;
  let quranMode='library';
 let mushafPage=1;
