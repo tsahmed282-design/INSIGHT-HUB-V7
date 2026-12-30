@@ -860,6 +860,36 @@ function bindPage(){if(currentPage==='hadith'){
  if(currentPage==='calendar'){}
  if(currentPage==='zakat')$('#calcZakat').onclick=()=>{const a=Number($('#assets').value)||0,d=Number($('#debts').value)||0,n=Number($('#nisab').value)||0,net=Math.max(0,a-d);$('#zakatResult').textContent=net<n?'আপনার দেওয়া নিসাবের নিচে।':`প্রাথমিক ২.৫% হিসাব: ৳${(net*.025).toLocaleString('en-BD',{maximumFractionDigits:2})}`;};
  if(['personal','studio'].includes(currentPage)){$('#saveNote').onclick=()=>{const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title&&!body)return toast('লেখা যোগ করুন');data.notes.unshift({id:Date.now(),kind:currentPage,title,body});save();renderPage();toast('সংরক্ষণ হয়েছে');};document.querySelectorAll('[data-delete-note]').forEach(b=>b.onclick=()=>{data.notes=data.notes.filter(n=>String(n.id)!==b.dataset.deleteNote);save();renderPage();});}
+  if(currentPage==='asmaul'){
+ const input=$('#asmaulSearch');
+ const grid=$('#asmaulNamesGrid');
+ const count=$('#asmaulResultCount');
+ const empty=$('#asmaulNoResults');
+
+ if(input&&grid){
+  input.oninput=()=>{
+   const q=input.value.trim().toLocaleLowerCase();
+   let shown=0;
+
+   grid.querySelectorAll('.asmaul-name-card').forEach(card=>{
+    const match=card.textContent.toLocaleLowerCase().includes(q);
+
+    card.hidden=!match;
+    card.style.display=match?'':'none';
+
+    if(match)shown++;
+   });
+
+   if(count){
+    count.textContent=`${shown.toLocaleString('bn-BD')}টি নাম দেখানো হচ্ছে`;
+   }
+
+   if(empty){
+    empty.hidden=shown!==0;
+   }
+  };
+ }
+  }                  
  if(currentPage==='settings'){$('#language').value=data.settings.language||'bn';$('#themeSelect').value=data.settings.theme||'light';$('#language').onchange=e=>{data.settings.language=e.target.value;save();toast('ভাষার পছন্দ সংরক্ষিত।');};$('#themeSelect').onchange=e=>setTheme(e.target.value);$('#backupBtn').onclick=backup;$('#restoreFile').onchange=restore;$('#clearData').onclick=()=>{if(confirm('সব স্থানীয় Insight Hub ডেটা মুছে ফেলবেন?')){localStorage.removeItem(KEY);data=clone(defaults);save();renderPage();toast('স্থানীয় ডেটা মুছে ফেলা হয়েছে');}};}
 }
 function renderTrackerDate(){renderPage();}
