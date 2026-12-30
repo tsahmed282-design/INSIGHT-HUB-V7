@@ -1924,3 +1924,21 @@ textarea:focus-visible {
 .mb-stat-module-grid .mb-stat-action:nth-child(2) .mb-emoji-icon{
   background:#e5efff!important;
 }
+
+/* SIRAJEE SHEIKH — APP HEADINGS */
+@font-face {
+  font-family: 'SirajeeSheikh';
+  src: url('https://beta.lipighor.com/assets/webfonts/?font=SirajeeSheikh') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* All Bengali Headings */
+h1, h2, h3, h4, h5, h6,
+.mb-module-name,
+.home-quick-card b,
+.module-card b,
+.life-tile-title {
+  font-family: 'SirajeeSheikh', 'Hind Siliguri', sans-serif !important;
+}
