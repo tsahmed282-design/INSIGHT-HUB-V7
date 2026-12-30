@@ -1011,7 +1011,85 @@ function bindPage(){if(currentPage==='hadith'){
  if(currentPage==='qibla'){$('#startQibla').onclick=startQibla;}
  if(currentPage==='calendar'){}
  if(currentPage==='zakat')$('#calcZakat').onclick=()=>{const a=Number($('#assets').value)||0,d=Number($('#debts').value)||0,n=Number($('#nisab').value)||0,net=Math.max(0,a-d);$('#zakatResult').textContent=net<n?'আপনার দেওয়া নিসাবের নিচে।':`প্রাথমিক ২.৫% হিসাব: ৳${(net*.025).toLocaleString('en-BD',{maximumFractionDigits:2})}`;};
- if(['personal','studio'].includes(currentPage)){$('#saveNote').onclick=()=>{const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title&&!body)return toast('লেখা যোগ করুন');data.notes.unshift({id:Date.now(),kind:currentPage,title,body});save();renderPage();toast('সংরক্ষণ হয়েছে');};document.querySelectorAll('[data-delete-note]').forEach(b=>b.onclick=()=>{data.notes=data.notes.filter(n=>String(n.id)!==b.dataset.deleteNote);save();renderPage();});}
+ if(currentPage==='personal'){
+ const back=$('#lifeBack');
+
+ if(back){
+  back.onclick=()=>{
+   lifeView='dashboard';
+   renderPage();
+  };
+ }
+
+ document.querySelectorAll('[data-life-view]').forEach(b=>{
+  b.onclick=()=>{
+   lifeView=b.dataset.lifeView;
+   renderPage();
+  };
+ });
+
+ const saveNoteBtn=$('#saveNote');
+
+ if(saveNoteBtn){
+  saveNoteBtn.onclick=()=>{
+   const title=$('#noteTitle').value.trim();
+   const body=$('#noteBody').value.trim();
+
+   if(!title&&!body)return toast('লেখা যোগ করুন');
+
+   data.notes.unshift({
+    id:Date.now(),
+    kind:'personal',
+    title,
+    body
+   });
+
+   save();
+   renderPage();
+   toast('সংরক্ষণ হয়েছে');
+  };
+ }
+
+ document.querySelectorAll('[data-delete-note]').forEach(b=>{
+  b.onclick=()=>{
+   data.notes=data.notes.filter(
+    n=>String(n.id)!==b.dataset.deleteNote
+   );
+   save();
+   renderPage();
+  };
+ });
+}
+
+if(currentPage==='studio'){
+ $('#saveNote').onclick=()=>{
+  const title=$('#noteTitle').value.trim();
+  const body=$('#noteBody').value.trim();
+
+  if(!title&&!body)return toast('লেখা যোগ করুন');
+
+  data.notes.unshift({
+   id:Date.now(),
+   kind:'studio',
+   title,
+   body
+  });
+
+  save();
+  renderPage();
+  toast('সংরক্ষণ হয়েছে');
+ };
+
+ document.querySelectorAll('[data-delete-note]').forEach(b=>{
+  b.onclick=()=>{
+   data.notes=data.notes.filter(
+    n=>String(n.id)!==b.dataset.deleteNote
+   );
+   save();
+   renderPage();
+  };
+ });
+}
   if(currentPage==='asmaul'){
  const input=$('#asmaulSearch');
  const grid=$('#asmaulNamesGrid');
