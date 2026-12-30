@@ -214,7 +214,7 @@ makharij: `
 
   <div class="mb-stats mb-stat-module-grid">
    <button class="mb-module mb-stat-action" data-page="tracker" aria-label="আমল ট্র্যাকার খুলুন">
-    <span class="mb-module-icon mb-color-0">${icon('tracker')}</span>
+    <span class="mb-module-icon mb-emoji-icon">✅</span>
     <span class="mb-module-name">সম্পন্ন আমল</span>
     <strong class="mb-stat-value">${done}<small>/১০</small></strong>
    </button>
