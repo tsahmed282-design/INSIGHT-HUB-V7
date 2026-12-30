@@ -740,15 +740,50 @@ function knowledge(){return `${head('Islamic Knowledge Library','বিষয়ভ
 
 function extraSection(page){
  if(page==='asmaul'){
-  return `${head('আসমাউল হুসনা','আল্লাহ তাআলার সুন্দর নামসমূহ')}
-  <section class="card">
-   <div class="arabic-text" dir="rtl" style="font-size:30px;text-align:center;line-height:2">
-    وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا
-   </div>
-   <h3 style="text-align:center">আল্লাহর জন্যই রয়েছে সুন্দরতম নামসমূহ</h3>
-   <p class="muted" style="text-align:center">“সুতরাং তোমরা তাঁকে সেসব নামেই ডাকো।” — সূরা আল-আ‘রাফ, ১৮০</p>
-   <div class="tag">৯৯টি নাম</div>
-  </section>
+ return `${head('আল্লাহ তা‘আলার ৯৯ নাম','আসমাউল হুসনা • মহান আল্লাহর সুন্দরতম নামসমূহ')}
+
+   <section class="card">
+    <h2 style="text-align:center">আল্লাহ তা‘আলার ৯৯ নাম</h2>
+
+    <div class="arabic-text" dir="rtl" lang="ar"
+     style="font-size:23px;text-align:right;line-height:2.2;margin-top:18px">
+     عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللهُ عَنْهُ قَالَ قَالَ رَسُولُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ :
+     <br>
+     إِنَّ لِلَّهِ تَعَالَى تِسْعَةً وَتِسْعِينَ اسْمًا مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ
+     <br>
+     (مِشْكَاةُ الْمَصَابِيحِ)
+    </div>
+
+    <h3 style="margin-top:18px">হাদিসের অর্থ:</h3>
+    <p>
+     হযরত আবু হুরাইরা (রা.) থেকে বর্ণিত, তিনি বলেন,
+     রাসূলুল্লাহ ﷺ বলেছেন: আল্লাহ তা‘আলার ৯৯টি নাম রয়েছে।
+     যে ব্যক্তি এগুলো আয়ত্ত করবে, সে জান্নাতে প্রবেশ করবে।
+    </p>
+
+    <div class="notice">
+     <strong>বিশেষ দ্রষ্টব্য:</strong>
+     এখানে أَحْصَاهَا শব্দটির অর্থ শুধু মুখস্থ করা নয়;
+     নামগুলো গণনা, সংরক্ষণ, অনুধাবন ও যথাযথভাবে আমলে নেওয়ার
+     ব্যাপক অর্থও রয়েছে।
+    </div>
+   </section>
+
+   <section class="card" style="margin-top:14px">
+    <div class="arabic-text" dir="rtl" lang="ar"
+     style="font-size:29px;text-align:center;line-height:2.2">
+     هُوَ اللهُ الَّذِي لَا إِلَهَ إِلَّا هُوَ
+    </div>
+    <p class="muted" style="text-align:center">
+     তিনিই আল্লাহ, যিনি ছাড়া কোনো সত্য উপাস্য নেই।
+    </p>
+    <div class="tag">আসমাউল হুসনা</div>
+   </section>
+
+   <div class="notice">
+    নিচে ধারাবাহিকভাবে আল্লাহ তা‘আলার ৯৯টি নাম দেওয়া হলো।
+    প্রতিটি নামের সঙ্গে রয়েছে আরবি, বাংলা উচ্চারণ ও সংক্ষিপ্ত অর্থ।
+   </div> 
   <div class="notice">এখানে বহুল প্রচলিত ৯৯ নামের একটি তালিকা দেওয়া হয়েছে। নামের তালিকা ও ক্রম নিয়ে আলেমদের মধ্যে মতভেদ রয়েছে। বাংলা অর্থগুলো সংক্ষিপ্ত ভাবার্থ।</div>
   <div class="field">
    <label for="asmaulSearch">নাম খুঁজুন</label>
