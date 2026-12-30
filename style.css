@@ -1942,3 +1942,22 @@ h1, h2, h3, h4, h5, h6,
 .life-tile-title {
   font-family: 'SirajeeSheikh', 'Hind Siliguri', sans-serif !important;
 }
+
+/* SIRAJEE SHEIKH — ALL APP HEADLINES */
+.page-head h1,
+.hero h2,
+.section-title,
+.card h2,
+.card h3,
+.mb-prayer-heading h3,
+.mb-section-head h3,
+.mb-modules-head h3,
+.life-section-heading h2,
+.ih-section-title h2,
+.ih-panel-heading h2,
+.mb-module-name,
+.home-quick-card b,
+.module-card b,
+.life-tile-title {
+  font-family: 'SirajeeSheikh', 'Hind Siliguri', sans-serif !important;
+}
