@@ -1954,3 +1954,25 @@ textarea:focus-visible {
 .mb-emoji-icon::after {
   pointer-events: none !important;
 }
+
+/* FINAL FIX — FORCE PNG ICON SIZE */
+
+.mb-module-grid .mb-emoji-icon img,
+.mb-stat-module-grid .mb-emoji-icon img {
+  width: 28px !important;
+  height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  object-fit: contain !important;
+  position: static !important;
+  transform: none !important;
+}
+
+.mb-module-grid .mb-emoji-icon,
+.mb-stat-module-grid .mb-emoji-icon {
+  overflow: hidden !important;
+  width: 46px !important;
+  height: 46px !important;
+}
