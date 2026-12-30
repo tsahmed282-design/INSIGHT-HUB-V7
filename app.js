@@ -163,7 +163,7 @@ makharij: `
  hadith:'📜',
  dua:'🤲',
  tasbih:'📿',
- tracker:'✅',
+ tracker:'🎯',
  calendar:'🗓️',
  zakat:'💰',
  knowledge:'📚',
