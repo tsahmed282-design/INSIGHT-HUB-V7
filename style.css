@@ -2923,13 +2923,13 @@ height: 39px !important;
 }
 
 .ih-module-card .ih-module-icon {
-  width: 88px !important;
-  height: 88px !important;
-  min-width: 88px !important;
-  min-height: 88px !important;
-  flex: 0 0 88px !important;
-  background: transparent !important;
-  border-radius: 20px !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  flex: 0 0 48px !important;
+  background: rgba(255,255,255,.1) !important;
+  border-radius: 15px !important;
 }
 
 .ih-module-card .ih-module-icon img {
