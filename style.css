@@ -2394,7 +2394,11 @@ textarea:focus-visible {
   padding:16px;
   border:1px solid rgba(255,255,255,.18);
   border-radius:20px;
-  background:linear-gradient(145deg,#0b1d32,#1b344b 55%,#10263d);
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(117,155,180,.23),transparent 38%),
+    radial-gradient(ellipse at 90% 30%,rgba(85,126,151,.19),transparent 35%),
+    repeating-radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.035) 0 1px,transparent 2px 7px),
+    linear-gradient(145deg,#0b1d32,#1b344b 55%,#10263d);
   box-shadow:0 12px 30px rgba(5,20,35,.16);
 }
 
