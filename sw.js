@@ -1,12 +1,12 @@
 'use strict';
 
-const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-22';
+const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-23';
 const CACHE_PREFIX = 'insight-hub-v7-3-';
 
 const APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=ihdashboard17',
+  './style.css?v=ihdashboard18',
   './app.js?v=mushaf6103',
   './manifest.json',
   './assets/mushaf/mushaf-layout.json',
