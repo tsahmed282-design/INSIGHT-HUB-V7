@@ -1141,15 +1141,72 @@ function renderPrayerTimes(t){const el=$('#times');if(el)el.innerHTML=['Fajr','S
 async function getPrayerTimes(){const city=$('#city').value.trim(),country=$('#country').value.trim(),method=$('#method').value;if(!city||!country)return toast('শহর ও দেশ লিখুন');data.settings={...data.settings,city,country,method:Number(method)};save();$('#times').innerHTML='<div class="empty">লোড হচ্ছে…</div>';try{const d=new Date(),url=`https://api.aladhan.com/v1/timingsByCity/${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}`,r=await fetch(url),j=await r.json();if(j.code!==200)throw Error();savePrayerTimes(j.data.timings,'city');}catch(e){$('#times').innerHTML='<div class="notice">সময় পাওয়া যায়নি। শহর, দেশ ও ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>';}}
 async function getGpsPrayerTimes(){if(!navigator.geolocation)return toast('এই ব্রাউজারে GPS নেই');const el=$('#times');el.innerHTML='<div class="empty">GPS অবস্থান নেওয়া হচ্ছে…</div>';navigator.geolocation.getCurrentPosition(async pos=>{try{const lat=pos.coords.latitude,lon=pos.coords.longitude,method=$('#method').value,d=new Date(),url=`https://api.aladhan.com/v1/timings/${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}?latitude=${lat}&longitude=${lon}&method=${method}`,r=await fetch(url),j=await r.json();if(j.code!==200)throw Error();data.settings.lastLocation={lat,lon};savePrayerTimes(j.data.timings,'gps');toast('GPS অনুযায়ী নামাজের সময় আপডেট হয়েছে');}catch(e){el.innerHTML='<div class="notice">GPS সময় পাওয়া যায়নি। ইন্টারনেট দিয়ে আবার চেষ্টা করুন।</div>';}},e=>{el.innerHTML='<div class="notice">লোকেশন অনুমতি দিন এবং GPS চালু রাখুন।</div>';},{enableHighAccuracy:true,timeout:20000,maximumAge:300000});}
 function updateHomeCountdown(){
- const title=$('#homePrayerTitle'),box=$('#homePrayerCountdown');if(!title||!box)return;
- const saved=data.prayerTimes;if(!saved||saved.date!==today()){title.textContent='নামাজের সময়';box.textContent='আজকের সময় আনতে Prayer বিভাগে GPS ব্যবহার করুন।';return;}
- const now=new Date(),entries=prayerKeys.map(k=>({name:k,time:parseTime(saved.timings[k])})).filter(x=>x.time);
- let next=entries.find(x=>x.time>now);const prev=[...entries].reverse().find(x=>x.time<=now);
- if(!next){const fajr=entries.find(x=>x.name==='Fajr');if(fajr){const tomorrow=new Date(fajr.time);tomorrow.setDate(tomorrow.getDate()+1);next={name:'Fajr',time:tomorrow};}}
- if(!next){title.textContent='নামাজের সময়';box.textContent='পরবর্তী নামাজের সময় নির্ণয় করা যায়নি। Prayer বিভাগে সময় আবার আপডেট করুন।';return;}
- title.textContent=prev?`বর্তমান সময়: ${prev.name} • পরবর্তী: ${next.name}`:`পরবর্তী নামাজ: ${next.name}`;
- const ms=Math.max(0,next.time-now),h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),sec=Math.floor(ms%60000/1000);
- box.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')} বাকি • ${saved.source==='gps'?'GPS':'শহর'} ভিত্তিক সময়${next.name==='Fajr'&&next.time>entries[entries.length-1].time?' • আগামী ফজরের আনুমানিক সময়':''}`;
+ const clock=$('#homeClock');
+ if(clock){
+  clock.textContent=new Date().toLocaleTimeString('bn-BD',{
+   timeZone:'Asia/Dhaka',
+   hour:'2-digit',
+   minute:'2-digit',
+   second:'2-digit',
+   hour12:true
+  });
+ }
+
+ const title=$('#homePrayerTitle');
+ const box=$('#homePrayerCountdown');
+ if(!title||!box)return;
+
+ const saved=data.prayerTimes;
+ if(!saved||saved.date!==today()){
+  title.textContent='পরবর্তী নামাজ';
+  box.textContent='আজকের নামাজের সময় আনতে Prayer বিভাগে GPS অথবা শহর ব্যবহার করুন।';
+  return;
+ }
+
+ const now=new Date();
+ const names={
+  Fajr:'ফজর',
+  Dhuhr:'যুহর',
+  Asr:'আসর',
+  Maghrib:'মাগরিব',
+  Isha:'ইশা'
+ };
+
+ const entries=prayerKeys
+  .map(k=>({name:k,time:parseTime(saved.timings[k])}))
+  .filter(x=>x.time);
+
+ let next=entries.find(x=>x.time>now);
+ const prev=[...entries].reverse().find(x=>x.time<=now);
+
+ if(!next){
+  const fajr=entries.find(x=>x.name==='Fajr');
+  if(fajr){
+   const tomorrow=new Date(fajr.time);
+   tomorrow.setDate(tomorrow.getDate()+1);
+   next={name:'Fajr',time:tomorrow};
+  }
+ }
+
+ if(!next){
+  title.textContent='পরবর্তী নামাজ';
+  box.textContent='পরবর্তী নামাজের সময় পাওয়া যায়নি।';
+  return;
+ }
+
+ title.textContent=prev
+  ? `বর্তমান ওয়াক্ত: ${names[prev.name]} • পরবর্তী: ${names[next.name]}`
+  : `পরবর্তী নামাজ: ${names[next.name]}`;
+
+ const ms=Math.max(0,next.time-now);
+ const h=Math.floor(ms/3600000);
+ const m=Math.floor(ms%3600000/60000);
+ const s=Math.floor(ms%60000/1000);
+
+ const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+
+ box.textContent=
+  `${bn(String(h).padStart(2,'0'))}:${bn(String(m).padStart(2,'0'))}:${bn(String(s).padStart(2,'0'))} বাকি`;
 }
 
 function bearingTo(lat,lon){const kLat=21.4225,kLon=39.8262,rad=x=>x*Math.PI/180,y=Math.sin(rad(kLon-lon)),x=Math.cos(rad(lat))*Math.tan(rad(kLat))-Math.sin(rad(lat))*Math.cos(rad(kLon-lon));return (Math.atan2(y,x)*180/Math.PI+360)%360;}
