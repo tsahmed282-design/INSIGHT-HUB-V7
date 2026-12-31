@@ -168,7 +168,7 @@ function home(){
     <strong>${bn(done)}<small>/১০</small></strong>
    </button>
    <button class="ih-stat-card" data-page="quran">
-    <img src="assets/icons/quran_bookmark.png" alt="">
+    <span class="ih-module-icon"><img src="assets/icons/quran_bookmark.png" alt=""></span>
     <span>কুরআন বুকমার্ক</span>
     <strong>${bn(bookmarks)}</strong>
    </button>
