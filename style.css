@@ -3115,33 +3115,9 @@ textarea:focus-visible {
   object-fit: contain !important;
   object-position: center !important;
 }
-/* ALL 8 DASHBOARD ICONS — SAME 36px CIRCLE */
+/* ALL 21 ICONS — SAME 36px CIRCLE */
 .ih-stat-card .ih-module-icon,
 .ih-module-card .ih-module-icon {
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  min-height: 36px !important;
-  flex: 0 0 36px !important;
-  border-radius: 50% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  margin: 0 auto 10px !important;
-  padding: 0 !important;
-  background: #1b4d2a !important;
-}
-
-.ih-stat-card .ih-module-icon img,
-.ih-module-card .ih-module-icon img {
-  width: 18px !important;
-  height: 18px !important;
-  object-fit: contain !important;
-  margin: 0 !important;
-}
-/* ALL 21 ICONS — SAME 36px CIRCLE */
-.ih-stats-grid .ih-module-icon,
-.ih-module-grid .ih-module-icon {
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
@@ -3157,8 +3133,8 @@ textarea:focus-visible {
   background: #1b4d2a !important;
 }
 
-.ih-stats-grid .ih-module-icon img,
-.ih-module-grid .ih-module-icon img {
+.ih-stat-card .ih-module-icon img,
+.ih-module-card .ih-module-icon img {
   width: 24px !important;
   height: 24px !important;
   object-fit: contain !important;
