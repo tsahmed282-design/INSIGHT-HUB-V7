@@ -152,6 +152,9 @@ function home(){
 
   <div class="ih-section-title">
    <div>
+   </div>
+
+<div class="ih-content-dashboard">
     <small>YOUR DAILY WORSHIP</small>
     <h3>আজকের আমল</h3>
    </div>
