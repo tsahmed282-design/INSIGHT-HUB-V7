@@ -3085,7 +3085,4 @@ textarea:focus-visible {
 .ih-stat-card {
   border-radius: 14px !important;
 }
-/* TOP TWO CARDS — SMALLER CORNERS */
-.ih-stat-card {
-  border-radius: 14px !important;
-}
+
