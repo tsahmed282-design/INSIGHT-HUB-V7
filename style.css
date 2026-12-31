@@ -3085,3 +3085,14 @@ textarea:focus-visible {
 .ih-stat-card {
   border-radius: 22px !important;
 }
+/* MATCH TOP STAT CARDS WITH LOWER NAVIGATION */
+.ih-stat-card {
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.ih-stat-card::after {
+  display: none !important;
+  content: none !important;
+}
