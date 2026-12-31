@@ -1879,6 +1879,37 @@ textarea:focus-visible {
   }
 }
 
+/* INSIGHT HUB — FINAL PNG ICON SIZE */
 
+.mb-module-grid .mb-emoji-icon,
+.mb-stat-module-grid .mb-emoji-icon {
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px !important;
+  min-height: 58px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.mb-module-grid .mb-emoji-icon img,
+.mb-stat-module-grid .mb-emoji-icon img {
+  display: block !important;
+  width: 58px !important;
+  height: 58px !important;
+  max-width: 58px !important;
+  max-height: 58px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
 
 
