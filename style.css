@@ -2379,3 +2379,99 @@ textarea:focus-visible {
  }
  .ih-module-name{font-size:11px}
 }
+/* TWO SEPARATE DASHBOARDS */
+
+.ih-dashboard{
+  padding:0;
+  background:none;
+  box-shadow:none;
+  overflow:visible;
+}
+
+.ih-top-dashboard,
+.ih-content-dashboard{
+  width:100%;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;
+  background:
+    radial-gradient(ellipse at 15% 5%,rgba(117,155,180,.23),transparent 38%),
+    radial-gradient(ellipse at 90% 30%,rgba(85,126,151,.19),transparent 35%),
+    repeating-radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.035) 0 1px,transparent 2px 7px),
+    linear-gradient(145deg,#0b1d32,#1b344b 55%,#10263d);
+  box-shadow:0 12px 30px rgba(5,20,35,.16);
+}
+
+.ih-top-dashboard{
+  padding-bottom:13px;
+}
+
+.ih-content-dashboard{
+  margin-top:14px;
+}
+
+.ih-top-dashboard .ih-date-head{
+  padding:3px 5px 10px;
+}
+
+.ih-top-dashboard .ih-clock-panel{
+  padding:12px 8px 10px;
+}
+
+.ih-top-dashboard .ih-clock{
+  font-size:clamp(43px,9vw,72px);
+  line-height:1.15;
+}
+
+.ih-top-dashboard .ih-next-label{
+  font-size:16px;
+}
+
+.ih-top-dashboard .ih-countdown{
+  font-size:13px;
+  margin-top:3px;
+}
+
+.ih-top-dashboard .ih-prayer-open{
+  margin-top:10px;
+  padding:8px 15px;
+}
+
+.ih-top-dashboard .ih-section-title{
+  margin:12px 0 9px;
+}
+
+.ih-top-dashboard .ih-prayer-tile{
+  min-height:105px;
+  padding:9px 5px;
+}
+
+.ih-top-dashboard .ih-location-row{
+  margin-top:11px;
+}
+
+.ih-content-dashboard .ih-section-title:first-child{
+  margin-top:5px;
+}
+
+@media(max-width:760px){
+  .ih-top-dashboard,
+  .ih-content-dashboard{
+    padding:12px;
+    border-radius:17px;
+  }
+
+  .ih-top-dashboard .ih-prayer-tile{
+    min-height:95px;
+  }
+}
+
+@media(max-width:420px){
+  .ih-top-dashboard .ih-clock{
+    font-size:43px;
+  }
+
+  .ih-top-dashboard .ih-prayer-tile{
+    min-height:88px;
+  }
+}
