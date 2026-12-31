@@ -3143,26 +3143,4 @@ textarea:focus-visible {
   box-shadow: none !important;
 }
 
-/* সব PNG একই মাপ ও কেন্দ্রে */
-.ih-stat-card .ih-module-icon img,
-.ih-module-card .ih-module-icon img {
-  display: block !important;
-  box-sizing: border-box !important;
-
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px !important;
-  min-height: 24px !important;
-  max-width: 24px !important;
-  max-height: 24px !important;
-
-  object-fit: contain !important;
-  object-position: center !important;
-
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 50% !important;
-  clip-path: circle(50%) !important;
-  transform: none !important;
-}
+/
