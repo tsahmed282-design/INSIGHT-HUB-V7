@@ -3085,7 +3085,7 @@ textarea:focus-visible {
 .ih-stat-card {
   border-radius: 22px !important;
 }
-/* TOP CARDS — MATCH LOWER CORNERS */
+/* TOP CARDS — SAME AS LOWER NAVIGATION */
 .ih-stat-card {
-  border-radius: 17px !important;
+  border-radius: 22px !important;
 }
