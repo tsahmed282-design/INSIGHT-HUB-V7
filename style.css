@@ -2475,3 +2475,159 @@ textarea:focus-visible {
     min-height:88px;
   }
 }
+/* EXTRA COMPACT TOP DASHBOARD */
+
+.ih-top-dashboard{
+  padding:8px !important;
+  border-radius:15px;
+}
+
+.ih-top-dashboard .ih-date-head{
+  padding:0 3px 5px !important;
+}
+
+.ih-top-dashboard .ih-hijri{
+  font-size:21px;
+  line-height:1.25;
+}
+
+.ih-top-dashboard .ih-date{
+  font-size:10px;
+  margin-top:2px;
+}
+
+.ih-top-dashboard .ih-special-banner{
+  min-height:42px;
+  padding:6px 11px;
+  gap:8px;
+}
+
+.ih-top-dashboard .ih-banner-icon,
+.ih-top-dashboard .ih-banner-star{
+  font-size:18px;
+}
+
+.ih-top-dashboard .ih-special-banner b{
+  font-size:12px;
+}
+
+.ih-top-dashboard .ih-special-banner small{
+  font-size:9px;
+}
+
+.ih-top-dashboard .ih-clock-panel{
+  padding:5px 4px !important;
+}
+
+.ih-top-dashboard .ih-clock-label{
+  font-size:10px;
+}
+
+.ih-top-dashboard .ih-clock{
+  font-size:38px !important;
+  line-height:1.1;
+}
+
+.ih-top-dashboard .ih-next-label{
+  font-size:13px;
+  margin-top:2px;
+}
+
+.ih-top-dashboard .ih-countdown{
+  font-size:11px;
+  margin-top:2px;
+}
+
+.ih-top-dashboard .ih-prayer-open{
+  margin-top:6px;
+  padding:6px 12px;
+  font-size:11px;
+}
+
+.ih-top-dashboard .ih-section-title{
+  margin:7px 0 6px !important;
+}
+
+.ih-top-dashboard .ih-section-title h3{
+  font-size:14px;
+}
+
+.ih-top-dashboard .ih-section-title small{
+  font-size:8px;
+}
+
+.ih-top-dashboard .ih-prayer-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:5px;
+}
+
+.ih-top-dashboard .ih-prayer-tile{
+  min-height:72px !important;
+  padding:5px 2px !important;
+  gap:3px;
+  border-radius:10px;
+}
+
+.ih-top-dashboard .ih-prayer-symbol{
+  font-size:16px;
+}
+
+.ih-top-dashboard .ih-prayer-name{
+  font-size:10px;
+}
+
+.ih-top-dashboard .ih-prayer-tile strong{
+  font-size:15px;
+  white-space:nowrap;
+}
+
+.ih-top-dashboard .ih-time-notice{
+  margin-top:5px;
+  padding:6px 8px;
+  font-size:10px;
+}
+
+.ih-top-dashboard .ih-location-row{
+  margin-top:6px;
+  gap:6px;
+}
+
+.ih-top-dashboard .ih-location-card,
+.ih-top-dashboard .ih-qibla-card{
+  padding:7px;
+  gap:5px;
+  border-radius:11px;
+}
+
+.ih-top-dashboard .ih-location-symbol,
+.ih-top-dashboard .ih-qibla-symbol{
+  flex-basis:23px;
+  font-size:19px;
+}
+
+.ih-top-dashboard .ih-location-card b,
+.ih-top-dashboard .ih-qibla-card b{
+  font-size:11px;
+}
+
+.ih-top-dashboard .ih-location-card small,
+.ih-top-dashboard .ih-qibla-card small{
+  font-size:8px;
+}
+
+@media(max-width:600px){
+  .ih-top-dashboard .ih-prayer-grid{
+    display:flex;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    gap:5px;
+    padding-bottom:4px;
+    scrollbar-width:thin;
+  }
+
+  .ih-top-dashboard .ih-prayer-tile{
+    flex:0 0 61px;
+    min-width:61px;
+  }
+}
