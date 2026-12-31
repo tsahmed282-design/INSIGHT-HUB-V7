@@ -39,221 +39,170 @@ function home(){
  ).length;
 
  const date=new Date().toLocaleDateString('bn-BD',{
-  timeZone:'Asia/Dhaka',weekday:'long',day:'numeric',month:'long',year:'numeric'
+  timeZone:'Asia/Dhaka',
+  weekday:'long',day:'numeric',month:'long',year:'numeric'
  });
  const hijri=hijriArabic();
  const bookmarks=(data.bookmarks||[]).length;
+ const saved=data.prayerTimes?.date===today()?data.prayerTimes:null;
+ const timings=saved?.timings||{};
+ const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+ const timeText=t=>t?bn(String(t).match(/\d{1,2}:\d{2}/)?.[0]||t):'—';
 
- const icons = {
-  quran: `
-    <path d="M12 6C9 3.8 5.8 3.5 3 4.5V19c3.4-1.2 6.5-.6 9 1.5 2.5-2.1 5.6-2.7 9-1.5V4.5C18.2 3.5 15 3.8 12 6Z"/>
-    <path d="M12 6v14.5M6 8c1.8 0 3.4.4 4.5 1.2M6 12c1.8 0 3.4.4 4.5 1.2M18 8c-1.8 0-3.4.4-4.5 1.2M18 12c-1.8 0-3.4.4-4.5 1.2"/>
-  `,
-  prayer: `
-    <path d="M3 20h18M5 20l1.5-7h11L19 20M8 13V9a4 4 0 0 1 8 0v4"/>
-    <path d="M12 2v2M7 5 5 3M17 5l2-2M9 9h6"/>
-  `,
-  qibla: `
-    <path d="m12 3 8 4v10l-8 4-8-4V7l8-4Z"/>
-    <path d="m4 7 8 4 8-4M12 11v10"/>
-    <path d="M9 9h6v5H9zM15 5l3-3"/>
-  `,
-  hadith: `
-    <path d="M5 3h12a2 2 0 0 1 2 2v16H7a3 3 0 0 1-3-3V5a2 2 0 0 1 1-2Z"/>
-    <path d="M7 3v15a3 3 0 0 0 3 3M9 8h7M9 12h7M9 16h5"/>
-  `,
-  dua: `
-    <path d="M12 21v-7"/>
-    <path d="M12 14c-2-4-4.5-6-7-6-1.5 0-2.5 1-2.5 2.5C2.5 14 6 17 12 17"/>
-    <path d="M12 14c2-4 4.5-6 7-6 1.5 0 2.5 1 2.5 2.5C21.5 14 18 17 12 17"/>
-    <path d="M7 5 5 3m12 2 2-2M12 4V2"/>
-  `,
-  tasbih: `
-    <path d="M12 4a8 8 0 1 0 8 8 8 8 0 0 0-8-8Z"/>
-    <circle cx="12" cy="4" r="1.5"/>
-    <circle cx="17.7" cy="6.3" r="1.3"/>
-    <circle cx="20" cy="12" r="1.3"/>
-    <circle cx="17.7" cy="17.7" r="1.3"/>
-    <circle cx="12" cy="20" r="1.3"/>
-    <circle cx="6.3" cy="17.7" r="1.3"/>
-    <circle cx="4" cy="12" r="1.3"/>
-    <circle cx="6.3" cy="6.3" r="1.3"/>
-    <path d="M12 4V2"/>
-  `,
-  tracker: `
-    <rect x="4" y="3" width="16" height="18" rx="2"/>
-    <path d="M8 3V2m8 1V2M8 9l2 2 4-4M8 15h8m-8 3h5"/>
-  `,
-  calendar: `
-    <rect x="3" y="5" width="18" height="16" rx="2"/>
-    <path d="M16 3v4M8 3v4M3 10h18"/>
-    <path d="M8 14h2m4 0h2m-8 4h2m4 0h2"/>
-  `,
-  zakat: `
-    <circle cx="12" cy="12" r="9"/>
-    <path d="m8 16 8-8M9 8h.01M15 16h.01"/>
-    <path d="M12 3v2m0 14v2"/>
-  `,
-  knowledge: `
-    <path d="M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 1-2-2V5Z"/>
-    <path d="M8 7h7m-7 4h7m-7 4h5"/>
-    <path d="M4 17a3 3 0 0 1 3-3"/>
-  `,
-  kalima: `
-    <path d="M4 7h16M6 11h12M8 15h8M10 19h4"/>
-    <path d="M12 3l2 2-2 2-2-2 2-2Z"/>
-    <path d="M5 5l2 1m12-1-2 1"/>
-  `,
-  dhikrvirtues: `
-    <circle cx="12" cy="12" r="7"/>
-    <circle cx="12" cy="5" r="1.5"/>
-    <circle cx="18" cy="9" r="1.5"/>
-    <circle cx="18" cy="16" r="1.5"/>
-    <circle cx="12" cy="19" r="1.5"/>
-    <circle cx="6" cy="16" r="1.5"/>
-    <circle cx="6" cy="9" r="1.5"/>
-  `,
-  masnoondua: `
-    <path d="M12 21v-7"/>
-    <path d="M12 14c-2-4-5-6-7-6-2 0-3 2-2 4 1 3 5 5 9 5"/>
-    <path d="M12 14c2-4 5-6 7-6 2 0 3 2 2 4-1 3-5 5-9 5"/>
-  `,
-makharij: `
-    <path d="M4 8c2-3 5-4 8-4s6 1 8 4"/>
-    <path d="M5 9c1.5 5 4 8 7 8s5.5-3 7-8"/>
-    <path d="M8 11c1 2 2.3 3 4 3s3-1 4-3"/>
-    <path d="M9 20h6M12 17v3"/>
-    <path d="M2 12c.5 2 1 3 2 4m18-4c-.5 2-1 3-2 4"/>
-  `,
-  khutbah: `
-    <path d="M3 21h18M5 21V11h14v10"/>
-    <path d="M8 11V7h8v4M12 7V3"/>
-    <path d="M9 15h6m-6 3h6"/>
-    <path d="M4 7l2-2m12 0 2 2"/>
-    <path d="M12 2v1"/>
-  `,
-  asmaul: `
-    <path d="M12 2.5 14.8 8l6.1.9-4.4 4.3 1 6.1-5.5-2.9-5.5 2.9 1-6.1-4.4-4.3L9.2 8 12 2.5Z"/>
-    <path d="M12 8v7m-3.5-3.5h7"/>
-    <path d="M3 19l2-1m14 1-2-1"/>
-  `,
-  personal: `
-    <circle cx="12" cy="7.5" r="3.5"/>
-    <path d="M4 21c.5-4.5 3.3-7 8-7s7.5 2.5 8 7"/>
-    <path d="M18 5.5l2 2 3-3"/>
-    <path d="M8 18h8"/>
-  `,
-  studio: `
-    <path d="m14 4 6 6M4 20l1.5-5.5L17 3l4 4-11.5 11.5L4 20Z"/>
-    <path d="m13 7 4 4M4 20h7"/>
-    <path d="m5 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/>
-    <path d="m20 14 1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/>
-  `,
-  settings: `
-    <circle cx="12" cy="12" r="3.2"/>
-    <path d="M10 2.8h4l.6 2.1a7.5 7.5 0 0 1 1.8.8l2-1 2 3.5-1.5 1.5a8 8 0 0 1 0 2.1l1.5 1.5-2 3.5-2-1a7.5 7.5 0 0 1-1.8.8l-.6 2.1h-4l-.6-2.1a7.5 7.5 0 0 1-1.8-.8l-2 1-2-3.5 1.5-1.5a8 8 0 0 1 0-2.1L3.6 8.2l2-3.5 2 1a7.5 7.5 0 0 1 1.8-.8L10 2.8Z"/>
-  `
-};
+ const prayerItems=[
+  ['Fajr','ফজর','☁'],
+  ['Sunrise','সূর্যোদয়','☀'],
+  ['Dhuhr','যুহর','☼'],
+  ['Asr','আসর','🌤'],
+  ['Maghrib','মাগরিব','🌇'],
+  ['Isha','ইশা','☾']
+ ];
 
  const quick=modules.filter(m=>m[0]!=='home');
- const iconFiles = {
-  quran: 'quran.png',
-  prayer: 'prayer.png',
-  qibla: 'qibla.png',
-  hadith: 'hadith.png',
-  dua: 'dua.png',
-  tasbih: 'tasbih.png',
-  tracker: 'tracker.png',
-  calendar: 'calendar.png',
-  zakat: 'zakat.png',
-  knowledge: 'knowledge.png',
-  kalima: 'kalima.png',
-  dhikrvirtues: 'dhikrvirtues.png',
-  masnoondua: 'masnoondua.png',
-  makharij: 'makharij.png',
-  khutbah: 'khutbah.png',
-  asmaul: 'asmaul.png',
-  personal: 'personal.png',
-  studio: 'studio.png',
-  settings: 'settings.png'
-};
- const icon=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[id]||'<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/>'}</svg>`;
+ const iconFiles={
+  quran:'quran.png',
+  prayer:'prayer.png',
+  qibla:'qibla.png',
+  hadith:'hadith.png',
+  dua:'dua.png',
+  tasbih:'tasbih.png',
+  tracker:'tracker.png',
+  calendar:'calendar.png',
+  zakat:'zakat.png',
+  knowledge:'knowledge.png',
+  kalima:'kalima.png',
+  dhikrvirtues:'dhikrvirtues.png',
+  masnoondua:'masnoondua.png',
+  makharij:'makharij.png',
+  khutbah:'khutbah.png',
+  asmaul:'asmaul.png',
+  personal:'personal.png',
+  studio:'studio.png',
+  settings:'settings.png'
+ };
+
+ const location=data.settings.lastLocation;
+ const locationText=location
+  ? `${Number(location.lat).toFixed(2)}°, ${Number(location.lon).toFixed(2)}°`
+  : `${data.settings.city||'শহর নির্ধারিত নয়'}, ${data.settings.country||''}`;
 
  return `
- <section class="mb-dashboard">
+ <section class="ih-dashboard">
 
-  <div class="mb-welcome">
-   <div class="mb-welcome-top">
-    <span>INSIGHT HUB</span>
-    <span class="mb-date">${date}</span>
-   </div>
-   <div class="mb-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-   <h2>আসসালামু আলাইকুম</h2>
-   <p>আপনার প্রতিদিনের ইসলামিক সঙ্গী</p>
-   <div class="mb-hijri" dir="rtl">${esc(hijri)}</div>
-   <div class="mb-ornament">۞</div>
+  <div class="ih-date-head">
+   <div class="ih-hijri">${esc(hijri)}</div>
+   <div class="ih-date">${esc(date)}</div>
   </div>
 
-  <div class="mb-prayer">
-   <div class="mb-prayer-heading">
-    <div><small>নামাজের সময়</small><h3 id="homePrayerTitle">পরবর্তী নামাজ</h3></div>
-    <span class="mb-prayer-icon">☪</span>
+  <div class="ih-special-banner">
+   <span class="ih-banner-icon">✦</span>
+   <div>
+    <b>প্রতিদিনের ইবাদতের সঙ্গী</b>
+    <small>সালাত • কুরআন • দোয়া • যিকির</small>
    </div>
-   <div id="homePrayerCountdown" class="mb-countdown">
-    নামাজের সময় দেখতে Salah & Prayer বিভাগে যান।
+   <span class="ih-banner-star">۞</span>
+  </div>
+
+  <div class="ih-clock-panel">
+   <div class="ih-clock-label">বর্তমান বাংলাদেশ সময়</div>
+   <div class="ih-clock" id="homeClock">--:--:--</div>
+   <div class="ih-next-label" id="homePrayerTitle">পরবর্তী নামাজ</div>
+   <div class="ih-countdown" id="homePrayerCountdown">
+    নামাজের সময় আনতে Prayer বিভাগে যান।
    </div>
-   <button data-page="prayer" class="mb-prayer-link">
+   <button class="ih-prayer-open" data-page="prayer">
     সম্পূর্ণ নামাজের সময়সূচি <span>→</span>
    </button>
   </div>
 
-  <div class="mb-section-head">
-   <div><small>YOUR DAILY WORSHIP</small><h3>আজকের আমল</h3></div>
-   <span class="mb-section-symbol">✦</span>
+  <div class="ih-section-title">
+   <div>
+    <small>DAILY PRAYER TIMES</small>
+    <h3>আজকের নামাজের সময়</h3>
+   </div>
+   <button class="ih-text-link" data-page="prayer">আপডেট করুন ↗</button>
   </div>
 
-  <div class="mb-stats mb-stat-module-grid">
-   <button class="mb-module mb-stat-action" data-page="tracker" aria-label="আমল ট্র্যাকার খুলুন">
-    <span class="mb-module-icon mb-emoji-icon">
-  <img src="assets/icons/achievement.png" alt="সম্পন্ন আমল">
-</span>
-    <span class="mb-module-name">সম্পন্ন আমল</span>
-    <strong class="mb-stat-value">${done}<small>/১০</small></strong>
+  <div class="ih-prayer-grid">
+   ${prayerItems.map(([key,name,ico])=>`
+    <div class="ih-prayer-tile ${key==='Sunrise'?'ih-sunrise':''}">
+     <span class="ih-prayer-symbol">${ico}</span>
+     <span class="ih-prayer-name">${name}</span>
+     <strong>${timeText(timings[key])}</strong>
+    </div>
+   `).join('')}
+  </div>
+
+  ${!saved?`
+   <div class="ih-time-notice">
+    আজকের নামাজের সময় দেখাতে <b>নামাজের সময়সূচি</b> থেকে শহর অথবা GPS দিয়ে সময় নির্ধারণ করুন।
+   </div>`:''}
+
+  <div class="ih-location-row">
+   <button class="ih-location-card" data-page="prayer">
+    <span class="ih-location-symbol">⌖</span>
+    <span><b>লোকেশন</b><small>${esc(locationText)}</small></span>
    </button>
-   <button class="mb-module mb-stat-action" data-page="quran" aria-label="কুরআন বুকমার্ক খুলুন">
-    <span class="mb-module-icon mb-emoji-icon">
-  <img src="assets/icons/quran_bookmark.png" alt="কুরআন বুকমার্ক">
-</span>
-    <span class="mb-module-name">কুরআন বুকমার্ক</span>
-    <strong class="mb-stat-value">${bookmarks.toLocaleString('bn-BD')}</strong>
+   <button class="ih-qibla-card" data-page="qibla">
+    <span class="ih-qibla-symbol">◉</span>
+    <span><b>কিবলা</b><small>দিক নির্ণয় করুন</small></span>
    </button>
   </div>
 
-  <div class="mb-section-head mb-modules-head">
-   <div><small>EXPLORE INSIGHT HUB</small><h3>সকল ইসলামিক বিভাগ</h3></div>
-   <span class="mb-all-count">${quick.length} বিভাগ</span>
+  <div class="ih-section-title">
+   <div>
+    <small>YOUR DAILY WORSHIP</small>
+    <h3>আজকের আমল</h3>
+   </div>
+   <span class="ih-count-badge">${bn(done)}/১০ সম্পন্ন</span>
   </div>
 
-  <div class="mb-module-grid">
-   ${quick.map((item,i)=>`
-    <button class="mb-module" data-page="${item[0]}">
-     <span class="mb-module-icon mb-emoji-icon">
-  <img src="assets/icons/${iconFiles[item[0]]}" alt="${item[2]}">
-</span>
-     <span class="mb-module-name">${item[2]}</span>
+  <div class="ih-stats-grid">
+   <button class="ih-stat-card" data-page="tracker">
+    <img src="assets/icons/achievement.png" alt="">
+    <span>সম্পন্ন আমল</span>
+    <strong>${bn(done)}<small>/১০</small></strong>
+   </button>
+   <button class="ih-stat-card" data-page="quran">
+    <img src="assets/icons/quran_bookmark.png" alt="">
+    <span>কুরআন বুকমার্ক</span>
+    <strong>${bn(bookmarks)}</strong>
+   </button>
+  </div>
+
+  <div class="ih-section-title">
+   <div>
+    <small>EXPLORE INSIGHT HUB</small>
+    <h3>সকল ইসলামিক বিভাগ</h3>
+   </div>
+   <span class="ih-count-badge">${bn(quick.length)} বিভাগ</span>
+  </div>
+
+  <div class="ih-module-grid">
+   ${quick.map(item=>`
+    <button class="ih-module-card" data-page="${item[0]}">
+     <span class="ih-module-icon">
+      <img src="assets/icons/${iconFiles[item[0]]}" alt="">
+     </span>
+     <span class="ih-module-name">${item[2]}</span>
+     <span class="ih-module-arrow">›</span>
     </button>
    `).join('')}
   </div>
 
-  <div class="mb-verse">
+  <div class="ih-inspiration">
    <small>আজকের অনুপ্রেরণা</small>
-   <div class="mb-verse-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+   <div class="ih-inspiration-arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
    <p>নিশ্চয়ই কষ্টের সাথে রয়েছে স্বস্তি।</p>
    <span>সূরা আশ-শারহ · ৯৪:৬</span>
    <button data-page="dua">দোয়া ও যিকির দেখুন →</button>
   </div>
 
-  <div class="mb-footer">শিখুন • আমল করুন • কল্যাণ ছড়িয়ে দিন</div>
+  <div class="ih-dashboard-footer">
+   شُكْرًا لِلّٰهِ
+   <small>শিখুন • আমল করুন • কল্যাণ ছড়িয়ে দিন</small>
+  </div>
+
  </section>`;
 }
 const surahs=[
