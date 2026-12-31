@@ -2776,15 +2776,20 @@ textarea:focus-visible {
 
 @media(max-width:600px){
   .ih-top-dashboard .ih-prayer-grid{
-    display:flex !important;
-    flex-wrap:nowrap !important;
-    overflow-x:auto !important;
-    gap:3px !important;
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    width:100% !important;
+    gap:5px !important;
+    overflow:visible !important;
+    padding:0 0 3px !important;
   }
 
   .ih-top-dashboard .ih-prayer-tile{
-    flex:0 0 48px !important;
-    min-width:48px !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+    flex:none !important;
+    box-sizing:border-box !important;
   }
 }
 /* FIX BOTTOM NAVIGATION BACKGROUND */
