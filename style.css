@@ -3081,8 +3081,18 @@ textarea:focus-visible {
     font-size: 11px !important;
   }
 }
-/* TOP TWO CARDS — SMALLER CORNERS */
-.ih-stat-card {
-  border-radius: 14px !important;
+/* MATCH TOP TWO ICON BOXES TO LOWER NAV */
+.ih-stat-card img {
+  box-sizing: content-box !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  padding: 4px !important;
+  border-radius: 15px !important;
+  background: transparent !important;
+  object-fit: contain !important;
+  object-position: center !important;
 }
-
