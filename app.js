@@ -150,16 +150,16 @@ function home(){
    </button>
   </div>
 
-  <div class="ih-section-title">
-   <div>
-   </div>
-
-<div class="ih-content-dashboard">
-    <small>YOUR DAILY WORSHIP</small>
-    <h3>আজকের আমল</h3>
-   </div>
-   <span class="ih-count-badge">${bn(done)}/১০ সম্পন্ন</span>
   </div>
+
+  <div class="ih-content-dashboard">
+   <div class="ih-section-title">
+    <div>
+     <small>YOUR DAILY WORSHIP</small>
+     <h3>আজকের আমল</h3>
+    </div>
+    <span class="ih-count-badge">${bn(done)}/১০ সম্পন্ন</span>
+   </div>
 
   <div class="ih-stats-grid">
    <button class="ih-stat-card" data-page="tracker">
