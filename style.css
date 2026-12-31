@@ -2887,13 +2887,8 @@ textarea:focus-visible {
   border-radius: 24px !important;
   overflow: hidden !important;
 }
-
-.ih-stat-card img {
-  width: 88px !important;
-  height: 88px !important;
-  object-fit: contain !important;
-  margin: 0 auto !important;
-}
+width: 39px !important;
+height: 39px !important;
 
 .ih-stat-card span,
 .ih-stat-card strong {
