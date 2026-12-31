@@ -2389,7 +2389,14 @@ textarea:focus-visible {
 }
 
 .ih-top-dashboard,
-background:linear-gradient(145deg,#0b1d32,#1b344b 55%,#10263d) !important;
+.ih-content-dashboard{
+  width:100%;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;
+  background:linear-gradient(145deg,#0b1d32,#1b344b 55%,#10263d);
+  box-shadow:0 12px 30px rgba(5,20,35,.16);
+}
 
 .ih-top-dashboard{
   padding-bottom:13px;
