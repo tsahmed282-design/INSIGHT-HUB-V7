@@ -1976,3 +1976,34 @@ textarea:focus-visible {
   width: 46px !important;
   height: 46px !important;
 }
+
+/* INSIGHT HUB — PNG ICON FINAL DESIGN */
+
+.mb-module-grid .mb-emoji-icon,
+.mb-stat-module-grid .mb-emoji-icon {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  flex-shrink: 0 !important;
+}
+
+.mb-module-grid .mb-emoji-icon img,
+.mb-stat-module-grid .mb-emoji-icon img {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  max-width: 46px !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  position: static !important;
+  transform: none !important;
+}
