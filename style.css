@@ -2952,22 +2952,28 @@ height: 39px !important;
   }
 
   .ih-stat-card img {
-    width: 76px !important;
-    height: 76px !important;
+    width: 39px !important;
+    height: 39px !important;
   }
 
   .ih-module-card {
     min-height: 150px !important;
   }
 
-  .ih-module-card .ih-module-icon,
+  .ih-module-card .ih-module-icon {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    flex-basis: 42px !important;
+  }
+
   .ih-module-card .ih-module-icon img {
-    width: 76px !important;
-    height: 76px !important;
-    min-width: 76px !important;
-    min-height: 76px !important;
-    max-width: 76px !important;
-    max-height: 76px !important;
-    flex-basis: 76px !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
   }
 }
