@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-14';
+const CACHE_NAME = 'insight-hub-v7-3-mushaf-610-15';
 const CACHE_PREFIX = 'insight-hub-v7-3-';
 
 const APP_SHELL = [
