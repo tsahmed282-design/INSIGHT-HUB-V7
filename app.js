@@ -163,7 +163,7 @@ function home(){
 
   <div class="ih-stats-grid">
    <button class="ih-stat-card" data-page="tracker">
-    <img src="assets/icons/achievement.png" alt="">
+    <span class="ih-module-icon"><img src="assets/icons/achievement.png" alt=""></span>
     <span>সম্পন্ন আমল</span>
     <strong>${bn(done)}<small>/১০</small></strong>
    </button>
