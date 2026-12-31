@@ -3081,3 +3081,7 @@ textarea:focus-visible {
     font-size: 11px !important;
   }
 }
+/* TOP TWO DASHBOARD CARDS — MATCH LOWER CARDS */
+.ih-stat-card {
+  border-radius: 22px !important;
+}
