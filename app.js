@@ -206,7 +206,7 @@ function home(){
    شُكْرًا لِلّٰهِ
    <small>শিখুন • আমল করুন • কল্যাণ ছড়িয়ে দিন</small>
   </div>
-
+</div>
  </section>`;
 }
 const surahs=[
