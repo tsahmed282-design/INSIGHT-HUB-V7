@@ -88,6 +88,7 @@ function home(){
 
  return `
  <section class="ih-dashboard">
+ <div class="ih-top-dashboard">
 
   <div class="ih-date-head">
    <div class="ih-hijri">${esc(hijri)}</div>
