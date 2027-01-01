@@ -2982,3 +2982,54 @@ textarea:focus-visible {
     flex-basis: 76px !important;
   }
 }
+/* FINAL FIX: ALL 21 DASHBOARD ICONS */
+.ih-module-card .ih-module-icon,
+.ih-stat-card .ih-module-icon {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  flex: 0 0 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+.ih-module-card .ih-module-icon img,
+.ih-stat-card .ih-module-icon img {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  max-width: 38px !important;
+  max-height: 38px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+@media(max-width:420px) {
+  .ih-module-card .ih-module-icon,
+  .ih-stat-card .ih-module-icon {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    flex-basis: 42px !important;
+  }
+
+  .ih-module-card .ih-module-icon img,
+  .ih-stat-card .ih-module-icon img {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
+  }
+}
