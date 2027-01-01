@@ -3106,3 +3106,33 @@ textarea:focus-visible {
 .ih-stat-card {
   grid-template-columns: 44px minmax(0, 1fr) !important;
 }
+/* FINAL ICON SIZE FIX */
+.ih-module-card .ih-module-icon,
+.ih-stat-card .ih-module-icon {
+  width: 52px !important;
+  height: 52px !important;
+  min-width: 52px !important;
+  min-height: 52px !important;
+  max-width: 52px !important;
+  max-height: 52px !important;
+  flex: 0 0 52px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ih-module-card .ih-module-icon img,
+.ih-stat-card .ih-module-icon img {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.ih-stat-card {
+  grid-template-columns: 52px minmax(0, 1fr) !important;
+}
