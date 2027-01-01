@@ -60,26 +60,26 @@ function home(){
 
  const quick=modules.filter(m=>m[0]!=='home');
  const iconFiles={
-  quran:'quran.png',
-  prayer:'prayer.png',
-  qibla:'qibla.png',
-  hadith:'hadith.png',
-  dua:'dua.png',
-  tasbih:'tasbih.png',
-  tracker:'tracker.png',
-  calendar:'calendar.png',
-  zakat:'zakat.png',
-  knowledge:'knowledge.png',
-  kalima:'kalima.png',
-  dhikrvirtues:'dhikrvirtues.png',
-  masnoondua:'masnoondua.png',
-  makharij:'makharij.png',
-  khutbah:'khutbah.png',
-  asmaul:'asmaul.png',
-  personal:'personal.png',
-  studio:'studio.png',
-  settings:'settings.png'
- };
+  quran:'IMG-20270101-WA4049.jpg',
+  prayer:'IMG-20270101-WA4924.jpg',
+  qibla:'IMG-20270101-WA5844.jpg',
+  hadith:'IMG-20270101-WA6762.jpg',
+  dua:'IMG-20270101-WA7762.jpg',
+  tasbih:'IMG-20270101-WA2065.jpg',
+  tracker:'IMG-20270101-WA0422.jpg',
+  calendar:'IMG-20270101-WA1778.jpg',
+  zakat:'IMG-20270101-WA3171.jpg',
+  knowledge:'IMG-20270101-WA6762.jpg',
+  kalima:'IMG-20270101-WA5224.jpg',
+  dhikrvirtues:'IMG-20270101-WA6345.jpg',
+  masnoondua:'IMG-20270101-WA8952.jpg',
+  makharij:'IMG-20270101-WA3184.jpg',
+  khutbah:'IMG-20270101-WA4236.jpg',
+  asmaul:'IMG-20270101-WA6345.jpg',
+  personal:'IMG-20270101-WA6362.jpg',
+  studio:'IMG-20270101-WA9975.jpg',
+  settings:'IMG-20270101-WA2372.jpg'
+};
 
  const location=data.settings.lastLocation;
  const locationText=location
