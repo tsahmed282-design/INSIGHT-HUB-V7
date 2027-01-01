@@ -2998,7 +2998,7 @@ textarea:focus-visible {
   overflow: hidden !important;
   border-radius: 15px !important;
 background: rgba(255,255,255,.1) !important;
-
+}
 .ih-module-card .ih-module-icon img,
 .ih-stat-card .ih-module-icon img {
   width: 38px !important;
