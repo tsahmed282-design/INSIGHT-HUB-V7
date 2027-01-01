@@ -3136,3 +3136,191 @@ textarea:focus-visible {
 .ih-stat-card {
   grid-template-columns: 52px minmax(0, 1fr) !important;
 }
+/* GLOBAL LIGHT / DARK MODE CONTRAST FIX */
+
+/* Light mode */
+:root:not([data-theme="dark"]) {
+  color-scheme: light;
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface2: #eaf1ec;
+  --text: #172b22;
+  --muted: #52665b;
+  --line: #d5e1d9;
+}
+
+:root:not([data-theme="dark"]) .ih-dashboard {
+  --ih-white: #172b22;
+  --ih-muted: #52665b;
+  --ih-border: #d5e1d9;
+  color: #172b22 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard {
+  background: linear-gradient(145deg,#ffffff,#edf4ef) !important;
+  border: 1px solid #d5e1d9 !important;
+  color: #172b22 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard * {
+  text-shadow: none !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-date,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-hijri,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-clock-label,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-clock,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-next-label,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-countdown,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-section-title h3,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-section-title small,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-prayer-name,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-prayer-tile strong {
+  color: #172b22 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-special-banner,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-prayer-tile,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-time-notice {
+  background: #e8f0ea !important;
+  color: #243b2e !important;
+  border: 1px solid #d0ded4 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-prayer-open,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-text-link {
+  color: #075b40 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-location-card,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-qibla-card {
+  background: #ffffff !important;
+  color: #172b22 !important;
+  border: 1px solid #d5e1d9 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-location-card small,
+:root:not([data-theme="dark"]) .ih-top-dashboard .ih-qibla-card small {
+  color: #52665b !important;
+}
+
+/* Dashboard module cards and stat cards */
+:root:not([data-theme="dark"]) .ih-content-dashboard {
+  color: #172b22 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-module-card,
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-stat-card {
+  background: linear-gradient(145deg,#ffffff,#edf4ef) !important;
+  color: #172b22 !important;
+  border: 1px solid #d5e1d9 !important;
+  box-shadow: 0 5px 16px rgba(22,55,38,.07) !important;
+}
+
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-module-name,
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-stat-card span,
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-stat-card strong,
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-section-title h3,
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-section-title small {
+  color: #172b22 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-module-icon {
+  background: #e4eee7 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-inspiration {
+  background: #edf4ef !important;
+  color: #172b22 !important;
+  border-color: #d5e1d9 !important;
+}
+
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-inspiration p,
+:root:not([data-theme="dark"]) .ih-content-dashboard .ih-inspiration > span {
+  color: #344d3e !important;
+}
+
+/* General app pages */
+body, .main-content, .page-head, .card,
+.list-row, .table, .field label, .notice, .empty {
+  color: var(--text);
+}
+
+.card, .list-row {
+  background-color: var(--surface);
+}
+
+input, select, textarea {
+  color: var(--text);
+  background-color: var(--surface);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Preserve dark mode readability */
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .ih-dashboard {
+  --ih-white: #f2f7f3;
+  --ih-muted: #c1d0c6;
+  --ih-border: rgba(255,255,255,.20);
+  color: #f2f7f3;
+}
+
+/* Mobile readability */
+@media (max-width: 600px) {
+  .ih-top-dashboard,
+  .ih-content-dashboard {
+    min-width: 0;
+    padding: 10px !important;
+  }
+
+  .ih-top-dashboard .ih-prayer-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 7px !important;
+  }
+
+  .ih-top-dashboard .ih-prayer-tile {
+    min-width: 0;
+    padding: 9px 3px !important;
+  }
+
+  .ih-top-dashboard .ih-prayer-name {
+    font-size: 12px !important;
+  }
+
+  .ih-top-dashboard .ih-prayer-tile strong {
+    font-size: 18px !important;
+  }
+
+  .ih-content-dashboard .ih-module-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .ih-content-dashboard .ih-module-card {
+    min-width: 0;
+    padding: 8px 3px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .ih-content-dashboard .ih-module-name {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .ih-top-dashboard .ih-clock {
+    font-size: 36px !important;
+  }
+
+  .ih-content-dashboard .ih-module-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  }
+}
