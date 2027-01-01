@@ -3066,3 +3066,43 @@ textarea:focus-visible {
   padding: 0 !important;
   vertical-align: middle !important;
 }
+/* FINAL FIX — ALL 21 ICON BOXES */
+.ih-module-card .ih-module-icon,
+.ih-stat-card .ih-module-icon {
+  box-sizing: border-box !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  flex: 0 0 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.ih-module-card .ih-module-icon img,
+.ih-stat-card .ih-module-icon img {
+  position: static !important;
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  max-width: 32px !important;
+  max-height: 32px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.ih-stat-card {
+  grid-template-columns: 44px minmax(0, 1fr) !important;
+}
