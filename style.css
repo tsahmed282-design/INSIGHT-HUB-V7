@@ -2864,6 +2864,7 @@ textarea:focus-visible {
     max-height: 34px !important;
   }
 }
+
 /* RESTORE ORIGINAL GREEN DASHBOARD */
 
 .ih-top-dashboard,
@@ -2871,7 +2872,9 @@ textarea:focus-visible {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+  border-radius: 0 !important;
 }
+
 .ih-content-dashboard {
   margin-top: 0 !important;
 }
@@ -2890,12 +2893,11 @@ textarea:focus-visible {
   border-radius: 24px !important;
   overflow: hidden !important;
 }
+
 .ih-stat-card img {
-  display: block !important;
-  width: 39px !important;
-  height: 39px !important;
+  width: 88px !important;
+  height: 88px !important;
   object-fit: contain !important;
-  object-position: center !important;
   margin: 0 auto !important;
 }
 
@@ -2932,22 +2934,22 @@ textarea:focus-visible {
 }
 
 .ih-module-card .ih-module-icon {
-  width: 48px !important;
-  height: 48px !important;
-  min-width: 48px !important;
-  min-height: 48px !important;
-  flex: 0 0 48px !important;
-  background: rgba(255,255,255,.1) !important;
-  border-radius: 15px !important;
+  width: 88px !important;
+  height: 88px !important;
+  min-width: 88px !important;
+  min-height: 88px !important;
+  flex: 0 0 88px !important;
+  background: transparent !important;
+  border-radius: 20px !important;
 }
 
 .ih-module-card .ih-module-icon img {
-  width: 38px !important;
-  height: 38px !important;
-  min-width: 38px !important;
-  min-height: 38px !important;
-  max-width: 38px !important;
-  max-height: 38px !important;
+  width: 88px !important;
+  height: 88px !important;
+  min-width: 88px !important;
+  min-height: 88px !important;
+  max-width: 88px !important;
+  max-height: 88px !important;
   object-fit: contain !important;
 }
 
@@ -2961,45 +2963,22 @@ textarea:focus-visible {
   }
 
   .ih-stat-card img {
-    width: 39px !important;
-    height: 39px !important;
+    width: 76px !important;
+    height: 76px !important;
   }
 
   .ih-module-card {
     min-height: 150px !important;
   }
 
-  .ih-module-card .ih-module-icon {
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-    flex-basis: 42px !important;
-  }
-
+  .ih-module-card .ih-module-icon,
   .ih-module-card .ih-module-icon img {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    min-height: 34px !important;
-    max-width: 34px !important;
-    max-height: 34px !important;
+    width: 76px !important;
+    height: 76px !important;
+    min-width: 76px !important;
+    min-height: 76px !important;
+    max-width: 76px !important;
+    max-height: 76px !important;
+    flex-basis: 76px !important;
   }
-}
-}
-
-.ih-stat-card .ih-module-icon img {
-  display: block !important;
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  min-height: 34px !important;
-  max-width: 34px !important;
-  max-height: 34px !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  object-fit: contain !important;
-  object-position: center !important;
 }
