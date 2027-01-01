@@ -3049,3 +3049,20 @@ textarea:focus-visible {
   display: block !important;
   margin: auto !important;
 }
+/* FIX PNG ICON ALIGNMENT */
+.ih-module-card .ih-module-icon img,
+.ih-stat-card .ih-module-icon img {
+  position: static !important;
+  transform: none !important;
+  float: none !important;
+  display: block !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  vertical-align: middle !important;
+}
