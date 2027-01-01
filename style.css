@@ -3026,4 +3026,26 @@ textarea:focus-visible {
     max-height: 33px !important;
   }
 }
+/* DASHBOARD: MATCH ALL 21 ICON BOXES */
+.ih-module-card .ih-module-icon,
+.ih-stat-card .ih-module-icon {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
 
+.ih-module-card .ih-module-icon img,
+.ih-stat-card .ih-module-icon img {
+  width: 32px !important;
+  height: 32px !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: auto !important;
+}
