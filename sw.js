@@ -47,7 +47,7 @@ self.addEventListener('fetch', event => {
 
   const isAppAsset = url.pathname.endsWith('/app.js') || url.pathname.endsWith('/style.css');
 
-  if (request.mode === 'navigate' || isAppScript) {
+  if (request.mode === 'navigate' || isAppAsset) {
     event.respondWith((async () => {
       try {
         const response = await fetch(request, {
